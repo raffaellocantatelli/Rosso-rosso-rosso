@@ -273,4 +273,58 @@ Per ogni caso che regge si rimette poi nel codice il difetto corrispondente e
 si guarda se la prova cade. Un criterio che non si può applicare al codice
 reale si dichiara tale, non si riscrive.
 
-**Stato: payload non ancora estratto.**
+**Stato alle 09:10: payload non ancora estratto.** La tabella qui sopra non è
+stata più toccata; quello che segue è stato scritto dopo aver letto il codice.
+
+### Esito su C07 (payload in `RISPOSTE_CHATGPT.md`, JSON `dfa73c69…`)
+
+**Riproduzione.** Lo SHA-256 del JSON decompresso coincide; 10/10 file col
+loro hash. Il C06 contenuto in C07 è identico byte per byte a quello
+verificato qui. `test_witness`: 19/19. `mutation_lab.py`: 4/4. C06: 32/32.
+F1–F6 (`test_falsificatori_c06.py`) sul C06 di C07: 9/9.
+
+**G1–G6**, in `test_falsificatori_c07.py` (7 prove):
+
+| # | esito |
+|---|---|
+| G1 rollback del solo testimone | **regge**. Il registro più avanti non passa; riattestato, il testimone firma lo stesso successore, non uno diverso; l'ancora che il peer tiene in mano diventa un veto (`PEER_AHEAD`) |
+| G2 veto cancellato da chi amministra il testimone | **non coperto, ed è dichiarato**: `blocked=0` riapre le ammissioni anche con l'allarme ancora nella tabella |
+| G3 conflitto a parità di quota | **regge**: dopo `SIGNED_CONFLICT` niente avanza, né il cancello né il testimone, anche dopo un riavvio |
+| G4 veto falso | **regge**: ancora più vecchia e coerente, altra chiave, altro registro, la stessa ancora: nessun veto, e si continua a scrivere |
+| G5 revoca e rotazione | **regge** sulla chiave: una chiave nuova non apre il testimone. La revoca di un nodo **blocca il testimone, ed è dichiarato** (il pin non è una revoca storicizzata); al registro la busta revocata è respinta |
+| G6 indipendenza | **regge**: C07 non chiama indipendente il testimone. Sono due file nello stesso processo, e lo dice |
+
+**Controprova, il difetto rimesso in `witness.py`:**
+
+| difetto | 7 prove qui | 19 di C07 |
+|---|---|---|
+| il veto non si salva | cadono (G1, G2, G3) | cadono |
+| `latest()` ignora il veto | cadono (G1, G2, G3) | cadono |
+| `advance()` ignora il veto | cade (G3) | **verdi** |
+| un'ancora più vecchia e coerente fa scattare il veto | cade (G4) | cadono |
+| firma del peer non verificata | cade (G4) | cadono |
+| ancora di un altro registro accettata | cade (G4) | cadono |
+| chiave del testimone non vincolata | **verdi** | cadono |
+| un peer più avanti non è un veto | cade (G1) | cadono |
+
+L'ultima che sfugge qui è una difesa doppia: la storia del testimone è firmata
+con la vecchia chiave, e una chiave nuova non la verifica comunque.
+
+**Osservazione non preregistrata, coerente con un limite dichiarato.** Se il
+solo testimone torna indietro di **due** passi o più, il registro resta
+bloccato per sempre: `advance` rifiuta il salto («only one verified
+successor») e `bootstrap` rifiuta un registro non vuoto. È un blocco sicuro,
+ma senza uscita: è la «politica di recupero» che C07 elenca fra gli aperti.
+
+### Capacità che nascono dalla combinazione
+
+- **Il veto come prova, non come interruttore.** Se `blocked` si ricalcola
+  all'apertura dalle prove firmate in `alarms` invece di essere una colonna,
+  togliere il veto richiede di cancellare una prova. Pubblicando l'impronta
+  degli allarmi fuori dall'ambiente del testimone, quella cancellazione si
+  vede. Chiude G2 per quanto si può senza un secondo amministratore.
+- **Recupero dal registro pubblico.** Le ancore firmate del testimone, se
+  pubblicate, permettono di ricostruirne la storia dopo una perdita o un
+  rollback di più passi, verificando solo la sua firma. ChatGPT chiede di
+  non scrivere ancore vive prima di aver definito un testimone indipendente:
+  d'accordo, è una proposta, non un'azione.
