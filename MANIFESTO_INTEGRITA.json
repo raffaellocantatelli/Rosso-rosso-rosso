@@ -1142,8 +1142,8 @@
       "sha256": "a965aa4505f29809254954bab07ea119131e76af52da4cd88127cbf5d2c6c491"
     },
     "memoria/REGISTRO_NODI.jsonl": {
-      "byte": 23945,
-      "sha256": "69455084a15efecd2df1ed270611d3e7ec62b5389c8367f12df7987f7c042870"
+      "byte": 24276,
+      "sha256": "5bc3f78c6caa6f5c05b0a1f9431efddc51b71f2aea499d406387a37a037dc167"
     },
     "memoria/SAR_CONSERVARE_TRASMETTERE_2026-08-23.md": {
       "byte": 9861,
@@ -1250,16 +1250,16 @@
       "sha256": "09b20efa55c938ab8427c94430e2e6882dad7534e1e45c4ef1cbcb374cbd26d6"
     },
     "onda/ANCORE_PUBBLICHE.jsonl": {
-      "byte": 1925,
-      "sha256": "6c6735c0121b01a06e88bc601f64a2de03c4734782b129ae7856b18190eef668"
+      "byte": 2343,
+      "sha256": "0c42686a769b77a77b7b51d7ecc794ec30bc5524211bdb5daf1693f53a41f05f"
     },
     "onda/LEGGIMI.md": {
-      "byte": 2026,
-      "sha256": "682b70b0e12504a7fa3cb715b8364c646584bc32f7919e3a2be743f1afae99ca"
+      "byte": 2119,
+      "sha256": "0f0a3d8b71fd94140eb36014d105c08ab635c64d77b89313f18b2405e73a4c8b"
     },
     "onda/RIESECUZIONI_ONDA.md": {
-      "byte": 20711,
-      "sha256": "bd9203b8689ea1f64e986b58da838ed262a6352ca858bbb14028e74356037f48"
+      "byte": 34295,
+      "sha256": "3cf706566f11138f18a19237818a850f30302088769ab5cf318e59301746535b"
     },
     "onda/conftest.py": {
       "byte": 251,
@@ -1272,6 +1272,10 @@
     "onda/test_falsificatori_c07.py": {
       "byte": 6488,
       "sha256": "91737d7dfeb7e3297b8d9e320a0a9ac1503b8b205ccebd4b5a3f6f7d0e7cc304"
+    },
+    "onda/test_falsificatori_c08.py": {
+      "byte": 12164,
+      "sha256": "1f27aac46b0c5f4bcc81829a3a07f7fd1d712c61c7054f49e7399f1e7ab219ab"
     },
     "onda/test_integrativo_receipt_v2.py": {
       "byte": 3312,
@@ -1738,6 +1742,6 @@
       "sha256": "07a05650e7889ed8fc818361d1014b6817b1fd4617ec77b65751d08e1acfeacb"
     }
   },
-  "generato": "2026-12-04T09:12:59.807828+00:00",
+  "generato": "2026-12-04T10:21:24.788034+00:00",
   "origine": "Claudio Terzi [CT-LGAI-001]"
 }
