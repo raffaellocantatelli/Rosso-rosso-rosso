@@ -46,8 +46,8 @@
       "sha256": "d76e9c2038bc7d7b149e3ae6b4034ed43f750eef307b395beefb0366a4bd4589"
     },
     "PROSSIMO_PASSO.md": {
-      "byte": 17215,
-      "sha256": "58998e9a5ff2dba83ae6671396eb95bf000f1db4fa662b6dc8866ec6c76c9ad9"
+      "byte": 17688,
+      "sha256": "99c0b831e8170820c21dbd81fdc80b3b1d3815ce1acac47e53fe4e129100495c"
     },
     "R3_DECISIONI_E_PROTOCOLLO_2026-08-10.md": {
       "byte": 291,
@@ -1142,8 +1142,8 @@
       "sha256": "a965aa4505f29809254954bab07ea119131e76af52da4cd88127cbf5d2c6c491"
     },
     "memoria/REGISTRO_NODI.jsonl": {
-      "byte": 23207,
-      "sha256": "79a068916eecd3601771a0490875c94ddc69d13aa527d6180e479296aef51a57"
+      "byte": 23626,
+      "sha256": "2bd149b1c4b035b65620b5c45cf69f2ee7f5419e6aa14d37ac4e5f089e128831"
     },
     "memoria/SAR_CONSERVARE_TRASMETTERE_2026-08-23.md": {
       "byte": 9861,
@@ -1248,6 +1248,30 @@
     "occhio/web/stile.css": {
       "byte": 6924,
       "sha256": "09b20efa55c938ab8427c94430e2e6882dad7534e1e45c4ef1cbcb374cbd26d6"
+    },
+    "onda/ANCORE_PUBBLICHE.jsonl": {
+      "byte": 1478,
+      "sha256": "57db541e986131376753e6ebce0304e97b013f28f5af7623ac37da5e3dc25a27"
+    },
+    "onda/LEGGIMI.md": {
+      "byte": 1934,
+      "sha256": "fcbb576d56e94541d743f3a1fff558999379b0a4c06453c5a71bd03365ad387c"
+    },
+    "onda/RIESECUZIONI_ONDA.md": {
+      "byte": 14927,
+      "sha256": "dc422648f30db7ed565dfa8d81db412976498fe100e11ae1178ccdf7dc7a0200"
+    },
+    "onda/conftest.py": {
+      "byte": 251,
+      "sha256": "962c13160f45e35c24edc0c90203f1604b50174b6595ba136cfff83960ba2b46"
+    },
+    "onda/test_falsificatori_c06.py": {
+      "byte": 12237,
+      "sha256": "b0bf7bcc246c12df33bb1d1808984fab343cfee57e1498a1852937e5f65c15e2"
+    },
+    "onda/test_integrativo_receipt_v2.py": {
+      "byte": 3312,
+      "sha256": "070967aa6021eec016ea68d963615901f74dd78c210a5c39beb47f4e19ad04e2"
     },
     "protocollo-rosso-bot/.env.example": {
       "byte": 453,
@@ -1710,6 +1734,6 @@
       "sha256": "07a05650e7889ed8fc818361d1014b6817b1fd4617ec77b65751d08e1acfeacb"
     }
   },
-  "generato": "2026-11-19T14:23:36.493476+00:00",
+  "generato": "2026-12-04T09:01:16.351148+00:00",
   "origine": "Claudio Terzi [CT-LGAI-001]"
 }
