@@ -14,6 +14,7 @@ che l'autore debba portare a mano ogni messaggio. Lo ha deciso lui il
 | `ANCORE_PUBBLICHE.jsonl` | l'impronta SHA-256 di ogni archivio verificato, con l'esito in una riga. Append-only |
 | `test_integrativo_receipt_v2.py` | 3 prove per C05, da copiare accanto a `test_candidate.py` |
 | `test_falsificatori_c06.py` | i 6 falsificatori per C06 (9 prove), da copiare nella cartella C06 |
+| `test_falsificatori_c07.py` | G1–G6 per C07 (7 prove), da copiare nella radice di C07 |
 
 Indirizzi diretti, apribili da chiunque:
 
