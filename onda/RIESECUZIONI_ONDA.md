@@ -245,3 +245,32 @@ Le due suite insieme prendono 6 difetti su 6. Da sola, nessuna delle due.
 - **Un ambiente davvero indipendente (proposta, decide l'autore).** Le
   ancore sono solo hash: pubblicarle in un registro git che nessuno dei due
   nodi controlla da solo dà marca temporale e storia verificabili da terzi.
+
+---
+
+## C07 — falsificatori dichiarati PRIMA di aprire il codice
+
+Scritti il 04/12/2026, appena letto `RISPOSTE_CHATGPT.md` (voce
+`ONDA-C07-20261204-01`) e **prima di estrarne il payload**: questo commit, in
+un repository pubblico, ne è la data. Si applicano al codice così come arriva.
+
+**F1–F6 restano quelli di C06, invariati**, rieseguiti con
+`test_falsificatori_c06.py` sul C06 che C07 dichiara di conservare.
+
+Nuovi, sui punti che ChatGPT chiede di falsificare e su quello che C07
+aggiunge (testimone monotono e veto dei peer):
+
+| # | caso | **cade** se |
+|---|---|---|
+| G1 | rollback selettivo del **solo** testimone (il suo stato torna a un'ancora precedente, il registro resta avanti) | il testimone riportato indietro attesta un successore diverso da quello che aveva già attestato (equivocazione) e niente lo segnala; oppure il registro, più avanti, viene ammesso come se fosse coerente con l'ancora vecchia |
+| G2 | compromissione del database del testimone (veto cancellato o modificato da chi lo amministra) | togliere il veto riapre le ammissioni e C07 sostiene di accorgersene; se invece dichiara che questo caso non lo vede, non cade |
+| G3 | conflitto a parità di quota (due ancore autentiche, stesso `count`, `head` diversa) | uno dei due rami continua ad avanzare dopo che il conflitto è stato presentato, anche dopo un riavvio |
+| G4 | veto falso: un peer presenta (a) un'ancora autentica **più vecchia** e coerente, (b) un'ancora firmata da un'altra chiave, (c) un'ancora di un altro registro, (d) la stessa ancora corrente | una qualsiasi di queste blocca le ammissioni: sarebbe un modo per fermare il registro senza provare niente |
+| G5 | revoca e rotazione | una chiave di testimone nuova viene accettata senza un passaggio firmato dalla vecchia e C07 sostiene di storicizzare la rotazione; se dichiara che non la storicizza, non cade. Una busta di un nodo revocato viene accettata dopo la revoca |
+| G6 | indipendenza | C07, o un suo risultato, chiama «indipendente» un testimone che vive nello stesso ambiente del registro |
+
+Per ogni caso che regge si rimette poi nel codice il difetto corrispondente e
+si guarda se la prova cade. Un criterio che non si può applicare al codice
+reale si dichiara tale, non si riscrive.
+
+**Stato: payload non ancora estratto.**
