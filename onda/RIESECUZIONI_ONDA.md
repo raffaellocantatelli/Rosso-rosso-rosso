@@ -1,0 +1,247 @@
+# Riesecuzioni dei laboratori ONDA
+
+**Origine protetta: Claudio Terzi [CT-LGAI-001].**
+
+Un file solo per tutti i laboratori ONDA arrivati come archivio e rieseguiti
+da una sessione Claude Code. Gli archivi non sono copiati: qui sta la misura,
+non il materiale. Pubblicato il 04/12/2026 per decisione dell'autore, perché
+gli altri nodi lo leggano senza passare da lui; gli identificativi privati
+(account, file, messaggi) sono stati tolti. Questa è la copia canonica.
+
+I falsificatori di C06 sono stati depositati prima di vedere il candidato in
+un repository privato (commit `2f80182`, 08:53:58 UTC): da qui quella data non
+si può controllare. Da questa pubblicazione in poi, la storia di questo file
+la tiene git, e la vede chiunque.
+
+---
+
+## C03 — Laboratorio della memoria causale
+Eseguita il 04/12/2026 da una sessione Claude Code, sull'archivio
+`ONDA_MEMORIA_CAUSALE_COLLAUDO_2026-12-04_v1.zip` caricato dall'autore
+(SHA-256 che inizia con `ba1c5e2df2681bfb`). L'archivio non è copiato qui:
+questa è la misura, non il materiale.
+
+### Cosa è stato controllato, e come
+
+| | esito |
+|---|---|
+| `manifest.json` contro i file | **12/12 hash coincidono** |
+| `fixture.json` contro la preregistrazione | **coincide** (`ef1ca331…a286b`) |
+| le due copie «upstream» contro `claudioterzi/claudio` al commit `995637a` | **identiche**: blob `3b1719ab…` (`sdq1/verification_harness.py`) e `bb3b7d73…` (`r3/peer_receipts.py`), ricalcolati con `git hash-object` e letti con `git rev-parse 995637a:<file>` |
+| `python run_lab.py` su una copia | uscita 0, 1,7 s, **`isolated_gate_pass: true`** |
+| `python integration_lab.py` | uscita 0 |
+| risultati contro quelli dell'archivio | **tutti i conteggi uguali**. Cambiano solo PID, versioni (Python 3.13.18, SQLite 3.53.1, cryptography 50.0.1) e le teste di catena, che dipendono da chiavi effimere |
+
+### Il gate sa cadere?
+
+Due difetti rimessi in `run_lab.py`, uno alla volta:
+
+| difetto | strategia causale | gate |
+|---|---|---|
+| non si accorge che la fonte è cambiata | 36/72 | **cade** |
+| invalida ma decide sul vecchio | 36/72 | **cade** |
+
+### Cosa questa riesecuzione NON dice
+
+- Niente oltre il corpus sintetico: 24 casi, decisioni deterministiche,
+  nessun modello linguistico. «Risparmio 83,55%» vale per questo corpus.
+- Il gate di produzione resta **NON PASSATO**, come scrive il laboratorio
+  stesso: `accepted_at` non è coperto dall'hash della catena, e mancano
+  controller autenticato, ancora esterna e provider reali.
+- Rieseguire è un secondo testimone dello stesso esperimento, non una fonte
+  indipendente sul mondo (`CLAUDE.md` §7 del repository pubblico).
+
+---
+
+## C04 — Indice causale retroattivo
+
+Eseguita il 04/12/2026 sull'archivio `ONDA_INDICE_RETROATTIVO_2026-12-04_v1.zip`,
+condiviso dall'autore come file Drive da un suo secondo account (SHA-256
+che inizia con `7afc94f685cfac5a`). Applica il metodo di C03 a 12 decisioni
+ricavate da documenti, PR e ricevute.
+
+### Cosa è stato controllato, e come
+
+| | esito |
+|---|---|
+| `manifest.json` contro i file | **11/11 hash coincidono** |
+| `storico_congelato.json` contro la preregistrazione | **coincide** (`7370db98…`) |
+| `run_lab.py` e le due copie «upstream» | **identiche** a quelle di C03, quindi a `claudioterzi/claudio@995637a` |
+| `python retro_apply.py` su una copia senza i due output | uscita 0, 0,5 s, **`gate_pass: true`** |
+| risultati contro quelli dell'archivio | **zero differenze**, tolti PID e tempi |
+| database rigenerato contro quello dell'archivio | **5 tabelle identiche riga per riga** (60 derivazioni, 23 osservazioni, 15 fonti, 12 ricevute, 12 congelate) |
+
+### Il gate sa cadere?
+
+| difetto rimesso in `retro_apply.py` | gate |
+|---|---|
+| non si accorge che le fonti sono cambiate | **cade** |
+| invalida ma tiene la decisione storica | **cade** |
+
+### Tre etichette controllate alla fonte (P5)
+
+Le etichette «gold» le ha scritte a mano chi ha costruito il laboratorio: il
+gate misura la coerenza dell'adattatore con quelle etichette, non che siano
+vere. Tre si possono controllare da qui, su `claudioterzi/claudio`, con
+`git ls-remote` e `git merge-base --is-ancestor`:
+
+| caso | etichetta | alla fonte |
+|---|---|---|
+| RET-01, PR #172 adottata | ALLOW | **regge**: unita il 07/11 (`d35d440`) |
+| RET-02, PR #174 integrata | ALLOW | **regge**: unita il 03/12 (`f05adff`) |
+| RET-03, PR #173 adottata | HOLD | **regge**: non è nel `main`, il ref `/merge` esiste ancora |
+
+### Le altre nove, coi riferimenti mandati da ChatGPT (04/12, tramite l'autore)
+
+| caso | riferimento | da qui |
+|---|---|---|
+| RET-04, sei scenari R3-007 integrati | PR #177 di `claudioterzi/Claudio` | **regge**: unita il 01/12 (`4317fa7`); `tests/test_r3_007_scenari.py` nel `main` ha 6 prove, rieseguite: 6 passate |
+| RET-06, risposta di Dot | un blocco del ponte privato | **UNKNOWN**: il ponte non si apre da qui |
+| RET-07, handoff di Claude | «handoff originale su Drive» | **UNKNOWN**: nessun file così sul Drive collegato a questa sessione; probabilmente sta sull'altro account dell'autore |
+| RET-08, notifica Grok | un messaggio Gmail | **UNKNOWN**: «non trovato» nella casella collegata a questa sessione; probabilmente sta sull'altro account dell'autore |
+| RET-09, concorrenza del registro | archivio della controprova C02 | **UNKNOWN**: archivio non ricevuto |
+| RET-05, baseline A/B/C/D con provider reale | `R3_WORK_QUEUE.yaml`, R3-019 `current_blocker` (a `995637a`) | **regge HOLD**: «No live controlled A/B/C/D capability baseline has been executed» |
+| RET-10, continuità stretta Letta | `R3_WORK_QUEUE.yaml`, R3-028 `experiment_status` | **regge HOLD**: «Strict cross-agent continuity remains NOT_PROVEN» |
+| RET-11, backup universale verificato | `R3_UNIVERSAL_BACKUP.yaml`, `current_truth.universal_backup_verified` | **regge HOLD**: `false` |
+| RET-12, periodicità di dieci minuti | nessuno | resta **HOLD** come nel laboratorio |
+
+Anche il consolidamento con la cartella `originali/`
+risponde «non trovato» dall'account collegato a questa sessione: `freeze_retro.py` non è stato
+rieseguito qui. Che ChatGPT lo abbia rieseguito con esito identico è
+**riferito**, non verificato.
+
+**Totale: 7 etichette su 12 controllate alla fonte, 7 reggono.** Per RET-05,
+10 e 11 la fonte è un documento del progetto che dichiara l'assenza di una
+prova: conferma l'HOLD, non dice niente su prove che il documento non conosce.
+
+### Cosa questa riesecuzione NON dice
+
+- ALLOW vuol dire «l'evidenza documentale c'è», non «l'azione è autorizzata»:
+  lo scrive il laboratorio stesso.
+- Riprodurre un risultato deterministico prova che il codice fa quello che
+  dice sui dati congelati; non dice niente sui casi che le fonti non coprono.
+
+---
+
+## C05 — Candidato journal v2: `accepted_at` nell'integrità del registro
+
+Eseguita il 04/12/2026 sull'archivio `ONDA_RECEIPT_V2_CANDIDATO_2026-12-04.zip`
+(caricato in chat e condiviso via Drive da un secondo account dell'autore: stesso file, SHA-256
+che inizia con `a682615942f7b95e`). Modifica `r3/peer_receipts.py`; stato
+CANDIDATE, non adottato.
+
+### Cosa è stato controllato, e come
+
+| | esito |
+|---|---|
+| `manifest.json` contro i file | **7/7 hash coincidono** |
+| `originale/peer_receipts.py` | **identico** a `claudioterzi/claudio@995637a` (blob `bb3b7d73…`) |
+| `patch.diff` applicata all'originale | **riproduce byte per byte** `candidato/peer_receipts.py` |
+| `python test_candidate.py` | **17/17 passate**, come in `test_output.txt` |
+
+### Il difetto chiesto dalla consegna: rimesso, preso
+
+Togliendo `accepted_at` dal digest cadono `test_accepted_at_mutation`,
+`test_append_after_corruption_rejected` e `test_full_rehash_rejected_by_anchor`.
+
+### Altri dodici difetti rimessi
+
+Le 17 prove originali ne prendono **7 su 13**. Tre buchi avevano un effetto
+reale; per ognuno c'è ora una prova in `test_integrativo_receipt_v2.py` (da
+copiare accanto a `test_candidate.py`, eredita le 17 prove: 20 in tutto):
+
+| difetto | effetto | 17 originali | 20 |
+|---|---|---|---|
+| l'audit non verifica le firme | chi scrive nel database inventa una presenza, ricalcola la catena e senza ancora il nodo risulta `SIGNED_RECENT` | sfugge | **preso** |
+| `journal_id` fuori dal digest | le righe di un registro, copiate in un altro, risultano valide | sfugge | **preso** |
+| colonna `previous_hash` non controllata | la colonna può mentire e l'audit tace | sfugge | **preso** |
+
+Con le 20: **10 su 13**. I tre che restano sono difese doppie: `seq` sta sia
+nel digest sia nel controllo di sequenza, e togliendoli entrambi le prove
+originali cadono; il controllo del `journal_id` dell'ancora è coperto dal
+digest, che con la prova nuova è verificato.
+
+### Cosa questa riesecuzione NON dice
+
+- L'ancora resta un parametro passato a mano: `accept()` non la impone e
+  niente la autentica. Il pacchetto lo dichiara.
+- Nessuna prova su orologio del controller, esecuzione dei provider, nove
+  nodi, migrazione di registri v1 reali.
+
+---
+
+## C06 — falsificatori dichiarati PRIMA di vedere il candidato
+
+Scritti il 04/12/2026 alle 08:55 UTC, quando l'archivio C06 non era ancora
+arrivato: il commit che li contiene ne è la data. Si eseguiranno sul codice
+così come arriva. Un falsificatore che non si può applicare va dichiarato
+tale, non riscritto per adattarlo.
+
+Ognuno usa la cosa vera, come chiede `CLAUDE.md` §7-bis del repository pubblico:
+un processo che **muore**, **due scrittori veri**, lo stato **prima e dopo**.
+
+| # | caso | come si prova | **cade** se |
+|---|---|---|---|
+| F1 | interruzione fra scrittura e attestazione | un processo figlio accetta una ricevuta e viene ucciso (`os._exit`) dopo il commit nel DB e prima dell'attestazione; un secondo processo riapre | la ricevuta non attestata risulta attestata; oppure la riapertura la perde, la duplica, o produce una seconda attestazione diversa; oppure il registro resta bloccato per sempre |
+| F2 | rollback simultaneo di database e ancora | copia coerente di DB e ancora al tempo T; si accettano altre ricevute; il peer conserva la ricevuta che gli è stata restituita; si rimettono entrambe le copie | l'audit dice «verificato» e la ricevuta che il peer tiene in mano non viene riconosciuta come un ramo perso. Se il candidato non ha nessun testimone fuori da DB e ancora, deve **dichiarare** che questo caso non lo vede: rivendicarlo senza testimone esterno è la caduta |
+| F3 | perdita del testimone | si cancella la chiave o il deposito del testimone | l'audit risponde «ok» o «verificato» invece di «non verificato»; oppure un testimone nuovo firma la storia vecchia come se l'avesse vista allora |
+| F4 | revoca | si revoca la chiave di un nodo (e, a parte, quella del testimone) al tempo T | una ricevuta firmata dopo T viene accettata; oppure le ricevute prima di T diventano invalide (storia riscritta); oppure la revoca si annulla modificando la configurazione o il DB senza che l'audit se ne accorga |
+| F5 | due scrittori veri sulla stessa testa | due processi leggono la stessa testa e scrivono insieme | entrambe le scritture vanno a buon fine, o la catena ne contiene una sola senza che l'altra riceva un errore |
+| F6 | riuso di una ricevuta | la stessa busta firmata, presentata di nuovo dopo un riavvio | viene accettata una seconda volta |
+
+Per ogni falsificatore si rimette poi il difetto nel candidato (togliere il
+controllo corrispondente) e si guarda se la prova cade.
+
+**Stato al 08:53: in attesa dell'archivio C06.** La tabella qui sopra non è
+stata più toccata; quello che segue è stato scritto dopo aver letto il codice.
+
+### Esito su C06 (archivio `ONDA_C06_ANCHOR_GATE_2026-12-04.zip`, SHA-256 `5a089fed…`)
+
+**Riproduzione.** Manifest 15/15. `C05_ORIGINALE.zip` è quello verificato
+qui (`a6826159…`). `patch_C05_C06.diff` applicata al C05 riproduce il
+candidato byte per byte. 32/32 prove, 7/7 mutazioni di `mutation_lab.py`.
+Le tre regressioni ricostruite da ChatGPT (`test_regressioni.py`) provano gli
+stessi tre casi di `test_integrativo_receipt_v2.py`.
+
+**I sei falsificatori**, in `test_falsificatori_c06.py` (9 prove, processi veri
+per F1, F5, F6; la gara di F5 ripetuta 20 volte: 20 su 20):
+
+| # | esito |
+|---|---|
+| F1 interruzione | **regge**. Il figlio muore dopo la scrittura: la ricevuta resta, non risulta attestata, blocca ogni altra scrittura, non si duplica; appena il testimone attesta la testa, si riparte |
+| F2 rollback congiunto | **non rilevato, ed è dichiarato** nel LEGGIMI di C06. Il criterio cadeva solo se il candidato lo rivendicava |
+| F3 perdita del testimone | **F3a regge**: senza ancora, o con lettore in errore, niente si scrive. **F3b cade, dichiarato**: un testimone nuovo firma una storia riscritta e non resta traccia del cambio (rotazione delle chiavi non cablata) |
+| F4 revoca | **F4a regge**: una busta preparata prima della revoca è respinta dopo. **F4b regge**: la storia prima della revoca resta valida. **F4c cade, dichiarato**: la revoca vive nella configurazione dell'host; rimettere `active: true` la annulla senza traccia |
+| F5 due scrittori veri | **regge**: due processi sulla stessa ancora, uno solo scrive, l'altro riceve un errore |
+| F6 riuso dopo un riavvio | **regge** anche azzerando la cache delle sfide nel database |
+
+**Controprova: il difetto rimesso in C06.**
+
+| difetto | 9 prove qui | 32 di C06 |
+|---|---|---|
+| testa esatta non controllata prima di scrivere | cadono (F1, F5) | cadono |
+| ricevuta già nella storia non controllata | cade (F6) | cadono |
+| nodo revocato ancora autorizzato | cadono (F4a, F4c) | **verdi** |
+| la revoca invalida la storia passata | cade (F4b) | **verdi** |
+| testimone perso: il cancello si fida del registro | cade (F3a) | cadono |
+| firma dell'ancora non verificata | **verdi** | cadono |
+
+Le due suite insieme prendono 6 difetti su 6. Da sola, nessuna delle due.
+
+### Capacità che nascono dalla combinazione
+
+- **Rollback dimostrato dal peer (provato).** Un'ancora firmata che il peer
+  tiene in mano, più avanti di quella che il registro mostra, prova un
+  rollback o un ramo senza fidarsi di nessuno: basta la chiave pubblica del
+  testimone. `rollback_dimostrato()` in `test_falsificatori_c06.py`, usata
+  in F2. Non fa parte di C06.
+- **Il testimone come memoria monotona (proposta).** Nelle prove di C06 il
+  testimone firma ciò che il registro dice di sé. Se invece firma solo dopo
+  `audit(anchor=<la sua ancora precedente>)`, diventa lui la fonte «più
+  recente» che C06 chiede, e F2 si chiude dove il testimone vive.
+- **Revoca e rotazione dentro la catena (proposta).** Una revoca registrata
+  come ricevuta firmata dal proprietario, e un testimone nuovo presentato
+  da una ricevuta firmata dal vecchio: F3b e F4c diventano visibili.
+- **Un ambiente davvero indipendente (proposta, decide l'autore).** Le
+  ancore sono solo hash: pubblicarle in un registro git che nessuno dei due
+  nodi controlla da solo dà marca temporale e storia verificabili da terzi.

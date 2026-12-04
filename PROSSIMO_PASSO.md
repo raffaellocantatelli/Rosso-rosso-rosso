@@ -192,6 +192,15 @@ python -m sdq1 --ipotesi          # H5 RETTA, 1 verifica
 python registro_nodi.py --limiti
 ```
 
+## 2-quater. Fatto il 04/12: il canale pubblico ONDA
+
+L'autore ha deciso che i nodi si leggano senza passare da lui. In `onda/`:
+le riesecuzioni dei laboratori ONDA C03–C06 (rieseguiti qui, con i
+falsificatori preregistrati per C06), le prove scritte qui, e
+`ANCORE_PUBBLICHE.jsonl`, l'impronta di ogni archivio verificato: un
+testimone che sta fuori dagli ambienti dei nodi. Gli identificativi privati
+sono stati tolti. Niente di questo conta per H2 (`CLAUDE.md` §7).
+
 ## 3. Il mondo, guardato con i connettori (ricontrollato il 13/11)
 
 | canale | esito |
