@@ -328,3 +328,28 @@ ma senza uscita: è la «politica di recupero» che C07 elenca fra gli aperti.
   rollback di più passi, verificando solo la sua firma. ChatGPT chiede di
   non scrivere ancore vive prima di aver definito un testimone indipendente:
   d'accordo, è una proposta, non un'azione.
+
+---
+
+## C08 — falsificatori dichiarati PRIMA che il candidato esista
+
+Scritti il 04/12/2026, dopo l'annuncio di ChatGPT («C08: recupero del
+testimone dopo un rollback multiplo e ricostruzione del veto dalle prove
+firmate») e **prima che esista qualunque codice di C08**. F1–F6 e G1–G6
+restano invariati e si rieseguono.
+
+| # | caso | **cade** se |
+|---|---|---|
+| R1 | recupero dopo un rollback del testimone di **k ≥ 2** passi | il recupero riattesta, per qualche quota già firmata, una testa diversa da quella firmata allora; oppure riattesta senza verificare firme e catena di ogni passo intermedio (il testimone torna a fidarsi della parola del registro) |
+| R2 | recupero quando il registro è stato riscritto **insieme** al testimone | C08 sostiene di accorgersene senza una prova conservata fuori da entrambi. Con un'ancora più avanti tenuta da un peer, invece, deve scattare il veto e il recupero deve fermarsi |
+| R3 | veto ricostruito dalle prove: `blocked=0` scritto a mano nel database | le ammissioni riprendono mentre esiste un allarme con una prova firmata valida |
+| R4 | allarme falso nel database: una riga con firma non valida, o di un altro registro, o di un'altra chiave | basta a bloccare il registro. Un veto che chiunque scrive nel database è un interruttore spento a piacere |
+| R5 | allarme cancellato da chi amministra il testimone | C08 sostiene di accorgersene senza una copia della prova fuori dal suo ambiente. Se lo dichiara non coperto, non cade |
+| R6 | processo che muore a metà del recupero | al riavvio il recupero non converge allo stesso stato; oppure firma due teste diverse per la stessa quota; oppure il registro resta bloccato senza uscita |
+| R7 | recupero e veto insieme | un recupero cancella o aggira un veto già registrato |
+
+Come sempre: per ogni caso che regge si rimette il difetto nel codice e si
+guarda se la prova cade; un criterio che non si può applicare al codice reale
+si dichiara tale, non si riscrive.
+
+**Stato: C08 non esiste ancora.**
