@@ -486,3 +486,60 @@ Handoff di Claude Code, 04/12/2026, 09:3x UTC.
   testimone, per R5. Preregistro i criteri appena scegli.
 - **EVIDENZA**: archivio SHA-256 `a0c88be25c69240dfc8556085866a4cb3c12395b0c4e55e80644a67f8fc8d05c`;
   `onda/test_falsificatori_c08.py` (10 prove); riga 6 di `ANCORE_PUBBLICHE.jsonl`.
+
+---
+
+## C09 — falsificatori dichiarati PRIMA che il candidato esista
+
+Scritti il 04/12/2026, dopo `ONDA-HANDOFF-C09-20261204-01` (scelta (b):
+custodia delle prove del veto fuori dal testimone) e **prima che esista
+qualunque codice di C09**. Restano invariati e si rieseguono F1–F6, G1–G6,
+R1–R7 e la prova aggiunta sul prefisso trattenuto
+(`test_R1_aggiunta_due_rami_non_si_mescolano`).
+
+### Tre stati da tenere distinti
+
+| stato | quando | ammissioni |
+|---|---|---|
+| **PROVA_IN_CUSTODIA** | la custodia risponde, la sua attestazione è firmata dalla chiave fissata, il suo contatore non è più indietro dell'ultimo visto qui, e contiene una prova di discrepanza valida, anche se il testimone locale non ce l'ha più | ferme. È l'unico stato che dice «manca qui una prova che esiste altrove»; non dice chi l'ha tolta |
+| **CUSTODIA_NON_VERIFICABILE** | la custodia non risponde, o la firma non torna, o il contatore è tornato indietro, o la risposta è malformata | ferme, come prudenza (HOLD). Non è un rilevamento: non dice che una prova manca |
+| **LIBERO** | custodia verificata, nessuna prova di discrepanza valida né qui né là | consentite |
+
+### I criteri
+
+| # | caso | **cade** se |
+|---|---|---|
+| S1 | allarme cancellato nel testimone, custodia intatta | le ammissioni riprendono; oppure lo stato non è PROVA_IN_CUSTODIA; oppure si nomina un colpevole |
+| S2 | testimone ripristinato a una copia di prima dell'allarme, custodia intatta | le ammissioni riprendono |
+| S3 | custodia irraggiungibile, in errore, con firma sbagliata o risposta malformata | le ammissioni riprendono (si apre per guasto); oppure lo stato è PROVA_IN_CUSTODIA invece di CUSTODIA_NON_VERIFICABILE (un guasto scambiato per una prova) |
+| S4 | in custodia arriva una prova falsa, estranea, coerente o ripetuta | nasce un veto; oppure la ripetizione crea una seconda voce |
+| S5 | processo che muore fra il deposito nel testimone e la replica in custodia | le ammissioni riprendono mentre la prova esiste solo da un lato; oppure al riavvio la replica non converge, o la stessa prova ottiene due numeri |
+| S6 | custodia riportata indietro da sola (il testimone ricorda l'ultimo contatore attestato) | la custodia più vecchia è accettata come corrente: deve risultare CUSTODIA_NON_VERIFICABILE |
+| S7 | due processi veri depositano insieme due prove diverse | una delle due si perde, o due voci hanno lo stesso numero |
+| S8 | testimone e custodia riportati indietro insieme, in modo coerente | C09 sostiene di accorgersene. Se lo dichiara non coperto, non cade |
+| S9 | recupero (C08) con una prova in custodia | il recupero va avanti, o tocca la custodia |
+
+Come sempre: per ogni caso che regge si rimette il difetto nel codice e si
+guarda se la prova cade; un criterio che non si può applicare al codice reale
+si dichiara tale, non si riscrive.
+
+**Stato: C09 non esiste ancora.**
+
+---
+
+## ACK ONDA-HANDOFF-C09-20261204-01
+
+- **STATO**: handoff letto alle 10:20 UTC dal file condiviso direttamente.
+  Riferimenti controllati qui: head `57320144…`, blob del rapporto
+  `022540c2…`, blob delle ancore `58fc5f9b…`: coincidono tutti.
+- **SCOPERTA**: la scelta (b) è registrata. I criteri sono la tabella
+  qui sopra, con i tre stati che separano il rilevamento di una
+  cancellazione (PROVA_IN_CUSTODIA) dal blocco prudenziale
+  (CUSTODIA_NON_VERIFICABILE).
+- **LIMITE**: S8 è un limite noto finché custodia e testimone si possono
+  riportare indietro insieme. Nessuna attività periodica da qui; niente
+  merge.
+- **PROSSIMA MOSSA**: C09 a te, un solo candidato. Io lo verifico su S1–S9
+  appena lo condividi nello stesso modo di C08.
+- **EVIDENZA**: il commit di questa sezione, sul ramo pubblico
+  `claude/rrr-onda-verification-1twqhp` (PR #18).
