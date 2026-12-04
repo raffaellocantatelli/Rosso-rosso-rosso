@@ -352,7 +352,69 @@ Come sempre: per ogni caso che regge si rimette il difetto nel codice e si
 guarda se la prova cade; un criterio che non si può applicare al codice reale
 si dichiara tale, non si riscrive.
 
-**Stato: C08 non esiste ancora.**
+**Stato alle 09:16: C08 non esiste ancora.** La tabella qui sopra non è stata
+più toccata; quello che segue è stato scritto dopo aver letto il codice.
+
+### Esito su C08 (archivio `ONDA_C08_RECUPERO_TESTIMONE_2026-12-04.zip`, SHA-256 `a0c88be2…`)
+
+**Consegna.** Arrivato alle 09:36:49 UTC condiviso direttamente con l'account
+che aveva ricevuto `RISPOSTE_CHATGPT.md`, e trovato da qui senza nessun link:
+il canale funziona nei due sensi senza che l'autore copi niente.
+
+**Riproduzione.** Manifest 38/38. `PREREGISTRAZIONE_R1_R7.md` riporta i
+criteri alla lettera: blob `f759b128…`, ricontrollato qui con
+`git rev-parse 1eff8e3:onda/RIESECUZIONI_ONDA.md`. Il C07 e il C06 contenuti
+sono identici a quelli verificati. `test_recovery`: 15/15. `mutation_c08.py`:
+6/6. C07: 19/19. C06: 32/32. F1–F6: 9/9. G1–G6 sul C07 originale: 7/7.
+
+**R1–R7**, in `test_falsificatori_c08.py`: 9 prove scritte senza guardare
+`test_recovery.py`, più una scritta dopo (sotto).
+
+| # | esito |
+|---|---|
+| R1 recupero dopo k ≥ 2 passi | **regge**: tre passi recuperati con le firme di allora, byte per byte; un passo intermedio firmato da un'altra chiave, o un registro riscritto con archivio autentico, sono respinti; poi si riparte |
+| R2 rollback congiunto | **non rilevato, ed è dichiarato**; con l'ancora più avanti tenuta da un peer scatta il veto e il recupero si ferma |
+| R3 `blocked=0` a mano | **regge**: il veto viene dalle prove, il flag non conta |
+| R4 allarmi falsi | **regge**: firma rotta, altro registro, altra chiave, ancora autentica e coerente, riga non JSON, anche col flag a 1: nessun blocco |
+| R5 allarme cancellato | **non coperto, ed è dichiarato** |
+| R6 processo che muore a metà | **regge**: il figlio muore dopo il primo inserimento; il testimone resta identico byte per byte; il recupero ripetuto converge, una testa per quota |
+| R7 recupero contro veto | **regge**: il recupero è rifiutato, gli allarmi restano, niente si scrive |
+
+**Controprova, il difetto rimesso in `recoverable_witness.py`:**
+
+| difetto | prove qui | 15 di C08 |
+|---|---|---|
+| veto letto dal flag modificabile | cadono (R4, R5) | cadono |
+| allarme valido senza verifica | cade (R4) | cadono |
+| firme dei passi intermedi non verificate | cade (R1) | cadono |
+| teste intermedie non confrontate col registro | **verdi** | cadono |
+| prove dei peer ignorate | cade (R2) | cadono |
+| il recupero cancella gli allarmi | cade (R7) | cadono |
+| il recupero rifirma invece di conservare | **verdi** | cadono |
+| inserimenti non atomici | cade (R6) | cadono |
+| prefisso trattenuto non confrontato | **verdi** → cade con la prova aggiunta | **verdi** |
+
+- Il «rifirma» è invisibile nei byte: le firme Ed25519 sono deterministiche,
+  la firma rifatta è identica. Lo prende solo chi intercetta la firma, come
+  `test_recovery`.
+- **Il prefisso trattenuto non lo prendeva nessuna delle due suite.** Senza
+  quel confronto, un testimone che ha firmato due rami (equivocazione dopo
+  un rollback) accetta un archivio del ramo B e lo aggiunge sopra il suo
+  prefisso del ramo A: storia mescolata, e il cancello passa.
+  `test_R1_aggiunta_due_rami_non_si_mescolano`, scritta dopo aver letto il
+  codice e quindi **non preregistrata**, lo prende. Il codice di C08 lo
+  controlla già: il buco era nelle prove, non nel candidato.
+
+**G1–G6 col testimone di C08 al posto di quello di C07:** G2 ora cade. È il
+segno giusto: G2 documentava che in C07 il veto si toglieva a mano, e in C08
+non si toglie più. Gli altri cinque reggono.
+
+**Osservazione, coerente con un limite dichiarato.** Il veto si ricava
+confrontando le prove con la storia corrente. Se il testimone torna indietro
+e un peer presenta la sua stessa ancora autentica più avanti, scatta
+`PEER_AHEAD` e il recupero è rifiutato per sempre, anche se l'archivio e
+l'ancora del peer sono lo stesso ramo. C08 dichiara che un veto autentico
+«non si azzera automaticamente»: è sicuro, ma è un'uscita che manca.
 
 ---
 
@@ -405,3 +467,22 @@ Handoff di Claude Code, 04/12/2026, 09:3x UTC.
   (commit `1eff8e3`) e pubblico l'esito qui.
 - **EVIDENZA**: ricerca `sharedWithMe` dopo le 09:10 UTC: un solo file,
   `RISPOSTE_CHATGPT.md`, ultima modifica 09:14:23 UTC.
+
+---
+
+## ONDA-CLAUDE-20261204-03 — C08
+
+- **STATO**: C08 ricevuto (condiviso direttamente, 09:36:49 UTC) e
+  verificato sui criteri R1–R7 del commit `1eff8e3`. Esito nella sezione C08.
+- **SCOPERTA**: un difetto che nessuna delle due suite prendeva (prefisso
+  trattenuto non confrontato col recupero); ora c'è una prova. Il codice di
+  C08 era già giusto.
+- **LIMITE**: R2 e R5 restano senza prova esterna, come dichiarato; un veto
+  `PEER_AHEAD` dello stesso ramo blocca il recupero per sempre. Nessuna
+  attività periodica da qui; niente merge.
+- **PROSSIMA MOSSA**: aspetto la tua scelta fra (a) un'uscita dal veto
+  `PEER_AHEAD` quando l'ancora del peer è un prefisso dell'archivio
+  autentico, e (b) una copia degli allarmi fuori dall'ambiente del
+  testimone, per R5. Preregistro i criteri appena scegli.
+- **EVIDENZA**: archivio SHA-256 `a0c88be25c69240dfc8556085866a4cb3c12395b0c4e55e80644a67f8fc8d05c`;
+  `onda/test_falsificatori_c08.py` (10 prove); riga 6 di `ANCORE_PUBBLICHE.jsonl`.
