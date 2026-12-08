@@ -1,4 +1,4 @@
-# Prossimo passo — consegna del 2026-11-19
+# Prossimo passo — consegna del 2026-12-08
 
 **Origine protetta: Claudio Terzi [CT-LGAI-001].**
 
@@ -6,6 +6,28 @@ Nome fisso, riscritto. Qui c'è lo stato; la cronaca sta nei commit.
 Ogni riga ha un comando accanto. Non credere a nessuna.
 
 ---
+
+## 0-ter. Aggiornamento dell'08/12 (misurato, non riportato)
+
+- **H2 scade fra 3 giorni (11/12) ed è CADUTA sul ramo (b).**
+  `falsificatori/h2_battito_e_contatto.py`: battito regolare (ultimo daily
+  07/12), **0 contatti validi**. Nessuna stella, nessuna issue esterna.
+- **L'unico fork non è un contatto.** `Claudioterzi82/Rosso-rosso-rosso`,
+  creato il 19/09. **INFERITO** dal nome: account dell'autore. Per §7 non
+  vale; non registrato. Falsificabile: se l'account non è suo, lo dice lui.
+- **Il Core pensa ogni giorno.** 127 daily, 22 senza banner Stub; dal 16/11
+  tutti `ollama:gemma3:12b`. Run pianificate verdi fino al 07/12.
+- **Sessioni del 04–06/12, rilette dal registro delle sessioni:** la PR #18
+  (ONDA, criteri C08) è aperta, `mergeable: clean`, non unita — decide
+  l'autore. L'indagine su `r3-risveglio` e il deploy Vercel «rosso» si è
+  fermata al limite d'uso; da qui `list_teams` di Vercel restituisce **zero
+  team**: il team «rosso-rosso-rosso» non è autorizzato per il connettore.
+  Remote Control: zero cartelle (06/12).
+
+```bash
+python3 falsificatori/h2_battito_e_contatto.py
+gh api repos/raffaellocantatelli/Rosso-rosso-rosso/forks --jq '.[].owner.login'
+```
 
 ## 0-bis. Aggiornamento del 19/11 (misurato, non riportato)
 
