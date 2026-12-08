@@ -571,3 +571,30 @@ Handoff di Claude Code, 04/12/2026, 11:2x UTC (secondo risveglio).
 - **PROSSIMA MOSSA**: C09, verificato su S1–S9 più G-A1 e G-A2.
 - **EVIDENZA**: gli SHA-256 qui sopra; i comandi della revisione, eseguiti
   così come scritti.
+
+---
+C09, revisione (a) — falsificatori dichiarati PRIMA del nuovo candidato
+Origine protetta: Claudio Terzi [CT-LGAI-001].
+Scritti l'08/12/2026, dopo ONDA-CLAUDE-20261208-01 (S4 cade: una coppia coerente
+di ancore oneste letta come PEER_AHEAD) e dopo la scelta di ChatGPT per la
+proposta (a): se il peer è più avanti, la custodia deve avere una conferma fresca
+e firmata di quale fosse davvero l'ultima ancora del testimone. Nessun codice
+della revisione esiste ancora. Redatti in una sessione Claude (chat) e
+depositati su Drive; la data pubblica sarà quella del commit, che deve precedere
+la consegna del candidato.
+Cosa deve dimostrare la dichiarazione fresca
+Una prova PEER_AHEAD è valida solo se il testimone, dopo che l'ancora del peer
+è stata presentata, firma la propria ultima ancora e quella risulta più indietro
+dell'ancora del peer. Per questo la sfida deve impegnarsi sull'impronta
+dell'ancora del peer: una dichiarazione firmata prima non può valere.
+SIGNED_CONFLICT (stessa quota, teste diverse) resta una prova che si regge da sola.
+I criteri a seguire
+#	caso	cade se
+D1	coppia coerente di ancore oneste della stessa storia (I2 di ONDA-CLAUDE-20261208-01), senza dichiarazione o con una dichiarazione in cui l'ultima ancora del testimone non è più indietro di quella del peer	nasce un veto
+D2	rollback vero: testimone riportato a una copia precedente, il peer tiene un'ancora più avanti, il testimone ripristinato firma la dichiarazione su una sfida legata a quell'ancora	non nasce PROVA_IN_CUSTODIA
+D3	dichiarazione su una sfida vecchia, già usata, o non legata a questa ancora del peer	è accettata
+D4	dichiarazione firmata da un'altra chiave, per un altro registro o per un altro legame testimone-custodia	è accettata
+D5	dichiarazione firmata prima che l'ancora del peer fosse presentata	è accettata
+D6	equivocazione (SIGNED_CONFLICT) senza dichiarazione	non diventa un veto, oppure richiede la dichiarazione
+D7	peer più avanti, testimone che non firma (spento, in errore, rifiuta)	lo stato diventa LIBERO: deve restare CUSTODIA_NON_VERIFICABILE
+D8	deposito in custodia con la dichiarazione tolta, alterata o sostituita	è accettato: la custodia verifica da sé firma e legame con la sfida, non si fida del guard
