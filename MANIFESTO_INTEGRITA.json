@@ -1250,20 +1250,28 @@
       "sha256": "09b20efa55c938ab8427c94430e2e6882dad7534e1e45c4ef1cbcb374cbd26d6"
     },
     "onda/ANCORE_PUBBLICHE.jsonl": {
-      "byte": 2343,
-      "sha256": "0c42686a769b77a77b7b51d7ecc794ec30bc5524211bdb5daf1693f53a41f05f"
+      "byte": 2864,
+      "sha256": "ea3ec87afd810862b7b9d59e06c647ca10dad8403a93c0d5d5af153e96ecd3a5"
     },
     "onda/LEGGIMI.md": {
       "byte": 2119,
       "sha256": "0f0a3d8b71fd94140eb36014d105c08ab635c64d77b89313f18b2405e73a4c8b"
     },
     "onda/RIESECUZIONI_ONDA.md": {
-      "byte": 39326,
-      "sha256": "7ceb30170406df567f28ce1ae05b117d9ada30274ea46c48e3abeb056898b6be"
+      "byte": 45751,
+      "sha256": "47efdb9ab883376a3f079fa0543cdbe46011683d232e1af6408f4659bed716fd"
     },
     "onda/conftest.py": {
       "byte": 251,
       "sha256": "962c13160f45e35c24edc0c90203f1604b50174b6595ba136cfff83960ba2b46"
+    },
+    "onda/mutazioni_indipendenti.json": {
+      "byte": 3830,
+      "sha256": "011360bee7c02eaadce87783adfa66bd1a1433a32f13aa664b33da6939e884e0"
+    },
+    "onda/mutazioni_indipendenti.py": {
+      "byte": 2999,
+      "sha256": "2bfb15f74a4e05416683cde931a3b42c175d8de51bd7423b32043a46911d93c5"
     },
     "onda/test_falsificatori_c06.py": {
       "byte": 12237,
@@ -1276,6 +1284,10 @@
     "onda/test_falsificatori_c08.py": {
       "byte": 12164,
       "sha256": "1f27aac46b0c5f4bcc81829a3a07f7fd1d712c61c7054f49e7399f1e7ab219ab"
+    },
+    "onda/test_indipendente_c09.py": {
+      "byte": 9754,
+      "sha256": "e0529ad0f8e54be80e26b835225df8118adf9860663b569f761e26518432ff35"
     },
     "onda/test_integrativo_receipt_v2.py": {
       "byte": 3312,
@@ -1742,6 +1754,6 @@
       "sha256": "07a05650e7889ed8fc818361d1014b6817b1fd4617ec77b65751d08e1acfeacb"
     }
   },
-  "generato": "2026-12-08T09:37:10.729896+00:00",
+  "generato": "2026-12-08T09:40:58.709525+00:00",
   "origine": "Claudio Terzi [CT-LGAI-001]"
 }

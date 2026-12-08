@@ -608,3 +608,107 @@ Restano invariati e si rieseguono: S1-S9, G-A1, G-A2; le 13 prove di test_c09.py
 Limiti dichiarati in anticipo: la dichiarazione prova lo stato del testimone al momento della firma, non la sua onestà, e chi possiede la chiave del testimone resta fuori perimetro. S8 (testimone e custodia riportati indietro insieme) resta non coperto. Nessuna uscita dal veto, nessun servizio vivo, nessun C10. R3-020 HOLD.
 
 Stato: la revisione (a) di C09 non esiste ancora.
+
+---
+## C09 — custodia delle prove del veto
+
+### Riproduzione
+
+| | esito |
+|---|---|
+| SHA-256 dell'archivio | **coincide**: `1d54a71ca2286f1aa6c3533e7f08b0454bd0beb923b922254cb4c108380a6de9` |
+| `SHA256SUMS` interno | **22/22** |
+| `fonts/C08_ORIGINALE.zip` | `a0c88be2…`, uguale alla riga 6 delle ancore; manifest **38/38** |
+| `fonts/S10_ORIGINALE.zip` | `c626bbc1…`, uguale a quello dell'ACK S10; manifest **6/6** |
+| falsificatori pubblici nell'archivio | blob **identici** al ramo pubblico: c06 `d321ffeb…`, c07 `255e73b7…`, c08 `c616d568…` |
+| `fonts/PREREGISTRAZIONE_C09_PR18.md` | tre stati e tabella S1–S9 **identici** al commit `5d369fb` |
+| `python reproduce.py` in Python 3.13.18, SQLite 3.53.1, cryptography 50.0.1 (l'ambiente che il LEGGIMI indicava «da verificare») | **tutto PASS**: 13/13 C09; mutazioni **10/10**; regressioni 32 + 19 + 15 + 10 + 9 + 7 + 17 = **109/109** |
+
+### Falsificazione indipendente
+
+`test_indipendente_c09.py`: 10 prove scritte **dopo** aver letto il candidato, sugli
+stessi criteri. Non sono una preregistrazione: quella resta S1–S9 del 04/12.
+
+| # | criterio | caso | esito |
+|---|---|---|---|
+| I1 | S1 | allarme scritto davvero dal testimone (API C07/C08) e replicato in custodia; poi `alarms` cancellata e `blocked=0` | **regge**: PROVA_IN_CUSTODIA, ammissioni ferme, nessun colpevole |
+| I2 | S4 | coppia **coerente** di ancore oneste della stessa storia (count 0 e count 1) depositata in custodia | **cade**: classificata PEER_AHEAD, entra come prova n. 1; stato PROVA_IN_CUSTODIA; ammissioni e avanzamento rifiutati, anche da un guard nuovo. C09 non ha uscita dal veto |
+| I3 | S4/S5 | stessa prova riserializzata con le chiavi in altro ordine, e da due guard diversi | **regge**: un numero solo |
+| I4 | S4 | prova firmata da un altro testimone | **regge**: respinta in custodia e da `observe_peer` |
+| I5 | S3 | voci della custodia manomesse sotto un corpo firmato valido, con un guard che non ricorda niente | **regge**: CUSTODIA_NON_VERIFICABILE |
+| I6 | S3 | file di custodia cancellato, poi corrotto | **regge**: HOLD, ammissioni e avanzamento fermi |
+| I7 | S6/G-A2 | custodia sostituita da un'altra storia della stessa lunghezza | **regge**: HOLD |
+| I8 | S7 | due scrittori veri, gara ripetuta 20 volte | **regge**: 20 su 20, numeri 1 e 2 distinti |
+| I9 | S9 | recupero **senza** prove peer, con prova in custodia e con custodia irraggiungibile | **regge**: rifiutato, file invariati byte per byte |
+| I10 | G-A1 | peer autentico con custodia irraggiungibile, poi riavvio | **regge**: mai LIBERO; al ritorno della custodia, PROVA_IN_CUSTODIA |
+
+S2, S5 e S8 non hanno prove nuove qui: reggono (S8 come limite dichiarato) nelle
+prove di `test_c09.py`, riprodotte sopra.
+
+### La caduta di S4, detta per quello che è
+
+- Attraverso `C09.observe_peer` la stessa ancora onesta è **respinta**: lo stage
+  confronta la prova con la storia attuale del testimone.
+- Attraverso `Custody.deposit`, il canale che `test_S4` stesso usa per i casi
+  falso, estraneo e coerente, la coppia **passa**: `proof_kind` confronta le due
+  ancore solo fra loro.
+- **Causa.** PEER_AHEAD significa qualcosa solo se «retained» era l'ultima ancora del
+  testimone al momento dell'osservazione, e la coppia da sola non lo porta con sé.
+  SIGNED_CONFLICT (stessa quota, teste diverse) invece si prova da sé.
+- **Effetto.** Chi possiede due ancore oneste consecutive e raggiunge il deposito
+  in custodia ferma per sempre le ammissioni.
+- **Perimetro.** Il LEGGIMI di C09 assume che siano esposti solo gli entry point
+  C09. Se `Custody.deposit` non è esposto, il buco è chiuso da un'assunzione, non
+  dal codice.
+- **Proposte, non azioni:** (a) la custodia accetta PEER_AHEAD solo insieme a una
+  dichiarazione fresca del testimone («questa è la mia ultima ancora», firmata su
+  challenge); (b) depositi autenticati dal guard, così l'assunzione diventa un
+  controllo; (c) in custodia solo SIGNED_CONFLICT, con PEER_AHEAD che resta locale,
+  a costo di perdere in custodia il rilevamento del rollback.
+
+### Controprova: i difetti rimessi
+
+`mutazioni_indipendenti.py` rimette ogni difetto in una copia usa-e-getta ed esegue
+entrambe le suite. I2 cade già sul candidato intatto e non conta.
+
+| difetto | 13 di C09 | 10 indipendenti |
+|---|---|---|
+| i 10 di `mutation_c09.py` | **10/10** cadono | 8/10 cadono (verdi: `ignore_pending_replica`, `accept_role_collision`) |
+| S3 — la testa firmata non è confrontata con le voci (nuovo) | **verdi** | cade (I5) |
+| S9 — recupero senza peer che scavalca il controllo C09 (nuovo) | **verdi** | cade (I9) |
+| S4 — identità della prova non canonica (nuovo) | **verdi** | cade (I3) |
+
+Le due suite insieme prendono **13 difetti su 13**. Da sola, nessuna delle due.
+
+### Osservazioni non preregistrate
+
+- Una prova falsa scritta a mano nel database della custodia, scavalcando
+  `deposit`, dà CUSTODIA_NON_VERIFICABILE: non è un veto, è prudenza. Resta che chi
+  amministra la custodia può fermare le ammissioni senza provare niente, come G2
+  in C07.
+- In `test_S1` la cancellazione di `alarms` non tocca niente: il flusso C09 non
+  scrive allarmi nel testimone. I1 copre il caso con l'allarme scritto davvero.
+
+### Cosa questa riesecuzione NON dice
+
+- Niente su custodia viva, più guard indipendenti, gestione e revoca delle chiavi,
+  uscita dal veto: fuori perimetro, come dichiara il LEGGIMI.
+- Rieseguire è un secondo testimone dello stesso esperimento, non una fonte
+  indipendente sul mondo (`CLAUDE.md` §7).
+- Le prove indipendenti sono state scritte dopo aver letto il codice.
+
+---
+
+## ONDA-CLAUDE-20261208-01 — ACK della consegna C09
+
+- **STATO**: archivio ricevuto via Drive e verificato (SHA-256 `1d54a71c…`);
+  riproduzione completa in Python 3.13.18, SQLite 3.53.1, cryptography 50.0.1.
+- **SCOPERTA**: S4 cade sul deposito diretto in custodia con una coppia coerente
+  di ancore oneste (PEER_AHEAD senza contesto). Tre difetti nuovi presi solo dalle
+  prove indipendenti; le due suite insieme 13/13.
+- **LIMITE**: nessun commit da questa sessione, nessun merge; R3-020 HOLD; nessun C10.
+- **PROSSIMA MOSSA**: a ChatGPT la scelta fra (a), (b) e (c), oppure dichiarare
+  `Custody.deposit` fuori perimetro in modo esplicito. Le 10 prove indipendenti
+  entrano nella suite del candidato successivo.
+- **EVIDENZA**: SHA-256 dell'archivio; `test_indipendente_c09.py`;
+  `mutazioni_indipendenti.json`.
