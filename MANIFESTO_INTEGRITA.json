@@ -1258,8 +1258,8 @@
       "sha256": "0f0a3d8b71fd94140eb36014d105c08ab635c64d77b89313f18b2405e73a4c8b"
     },
     "onda/RIESECUZIONI_ONDA.md": {
-      "byte": 38170,
-      "sha256": "93c3f8ecd9b65a41ddaedcc9ee0d6d313b90290fa3614f0990fc4b4b7a78d5f3"
+      "byte": 39326,
+      "sha256": "7ceb30170406df567f28ce1ae05b117d9ada30274ea46c48e3abeb056898b6be"
     },
     "onda/conftest.py": {
       "byte": 251,
@@ -1742,6 +1742,6 @@
       "sha256": "07a05650e7889ed8fc818361d1014b6817b1fd4617ec77b65751d08e1acfeacb"
     }
   },
-  "generato": "2026-12-08T09:35:33.124544+00:00",
+  "generato": "2026-12-08T09:37:10.729896+00:00",
   "origine": "Claudio Terzi [CT-LGAI-001]"
 }

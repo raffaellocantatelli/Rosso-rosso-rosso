@@ -598,3 +598,13 @@ D5	dichiarazione firmata prima che l'ancora del peer fosse presentata	è accetta
 D6	equivocazione (SIGNED_CONFLICT) senza dichiarazione	non diventa un veto, oppure richiede la dichiarazione
 D7	peer più avanti, testimone che non firma (spento, in errore, rifiuta)	lo stato diventa LIBERO: deve restare CUSTODIA_NON_VERIFICABILE
 D8	deposito in custodia con la dichiarazione tolta, alterata o sostituita	è accettato: la custodia verifica da sé firma e legame con la sfida, non si fida del guard
+
+C09, revisione (a) — completamento della preregistrazione
+
+Origine protetta: Claudio Terzi [CT-LGAI-001]. Il commit c42354d delle 09:35:37 UTC ha registrato D1-D8 ma, per un errore di copia, non le due sezioni finali né la riga di stato. Le aggiungo qui, prima che il candidato esista. D1-D8 restano come sono, parola per parola, e anche il loro formato non viene toccato.
+
+Restano invariati e si rieseguono: S1-S9, G-A1, G-A2; le 13 prove di test_c09.py; le 10 di test_indipendente_c09.py, dove I2 deve passare da rossa a verde; F1-F6, G1-G6, R1-R7 e la prova sul prefisso trattenuto; S10 17/17. Per ogni caso che regge si rimette il difetto nel codice e si guarda se la prova cade. Un criterio che non si può applicare al codice reale si dichiara tale, non si riscrive.
+
+Limiti dichiarati in anticipo: la dichiarazione prova lo stato del testimone al momento della firma, non la sua onestà, e chi possiede la chiave del testimone resta fuori perimetro. S8 (testimone e custodia riportati indietro insieme) resta non coperto. Nessuna uscita dal veto, nessun servizio vivo, nessun C10. R3-020 HOLD.
+
+Stato: la revisione (a) di C09 non esiste ancora.
