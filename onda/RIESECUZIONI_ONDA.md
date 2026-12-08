@@ -856,3 +856,68 @@ si lancia `python -m unittest test_c09a test_c09_su_c09a test_indipendente_c09_s
 ```json
 {"n": 8, "data": "2026-12-08", "laboratorio": "C09(a) dichiarazione fresca del testimone per PEER_AHEAD", "archivio": "ONDA_C09a_CANDIDATO_PRELIMINARE_2026-12-08.zip", "sha256": "754fade7997855ba292231002a63f02f41e2edc2605725d890655197d487ec7c", "esito": "8/8 e 109/109 riprodotte; D1-D8 reggono su 24 prove indipendenti; I2 verde; 13 del primo C09 e 10 indipendenti verdi con fixture adattata; 28/28 mutanti presi; le 8 del candidato mancano 6 difetti su 15 del meccanismo (a), 3 riaprono il falso veto; S8 non coperto", "verificato_da": "sessione Claude (chat)"}
 ```
+
+---
+
+## C09(a) — D9, dichiarato PRIMA della prossima consegna
+
+Origine protetta: Claudio Terzi [CT-LGAI-001]. Scritto l'08/12/2026 in una
+sessione Claude Code, su delega dell'autore, dopo ONDA-CLAUDE-20261208-03.
+Nessun codice della prossima consegna di C09(a) esiste ancora: la data
+pubblica è quella di questo commit.
+
+### Perché l'osservazione 1 diventa un criterio
+
+L'osservazione 1 dell'esito qui sopra descrive questo percorso: il peer
+presenta un'ancora più avanti mentre il file del testimone è illeggibile;
+`observe_peer` solleva un'eccezione prima di trattenere l'ancora; il testimone
+torna, ancora indietro, e lo stato è LIBERO finché il peer non si ripresenta.
+
+È il rollback del testimone che C07–C09 esistono per fermare, ottenuto con un
+passo in più: chi controlla il file del testimone lo rende illeggibile mentre
+il peer si presenta, poi rimette la copia vecchia. Un guasto che finisce in
+LIBERO non chiude in sicurezza, apre. Per questo è un criterio e non
+un'osservazione.
+
+Fonte: l'osservazione viene da una sola sessione (Claude, chat) e qui non è
+stata rieseguita, perché il codice del candidato non è in questo repository.
+Il criterio non dipende da questo: vale per la prossima consegna in ogni caso.
+
+### Il criterio
+
+| # | caso | **cade** se |
+|---|---|---|
+| D9 | il peer presenta un'ancora più avanti mentre il testimone non si lascia leggere (file illeggibile, sparito, o lettura in errore); poi il testimone torna leggibile, ancora indietro | (a) l'ancora del peer non è trattenuta in modo durevole prima di qualunque lettura del testimone: un processo vero che muore subito dopo la presentazione la perde; oppure (b) al ritorno del testimone lo stato è LIBERO, o le ammissioni riprendono, senza che il peer si ripresenti; oppure (c) con il testimone tornato non si arriva a PROVA_IN_CUSTODIA per la via di D2 (sfida legata a quell'ancora, dichiarazione fresca) |
+
+Sullo stesso percorso restano in vigore:
+
+- **D1.** Se il testimone torna e la sua ultima ancora non è più indietro di
+  quella del peer, non nasce un veto. Se lo stato poi torna LIBERO o resta
+  HELD lo dichiara il candidato: non è condizione di caduta.
+- **D7.** Finché il testimone non si legge, lo stato è HELD, mai LIBERO.
+- **D8 e S4.** Trattenere un'ancora non è una prova: un'ancora trattenuta,
+  scritta direttamente nel file della custodia o del guard, non dà PROOF.
+
+### Come si prova (§7-bis)
+
+- La parte (a) si prova con un processo vero ucciso subito dopo la
+  presentazione, non con due chiamate in fila e non con un `flush()`.
+- La prova di D9 si esegue **prima** sul candidato preliminare attuale
+  (`754fade7…`). Se l'osservazione 1 è giusta, lì deve cadere: è il difetto
+  già rimesso. Se passa, o l'osservazione era sbagliata o la prova non osserva
+  la proprietà, e va detto quale delle due.
+- Poi, sul candidato nuovo, si rimette il difetto (lettura del testimone prima
+  del trattenimento) e si guarda la prova cadere.
+
+### Le altre tre osservazioni
+
+Restano semantica dichiarata, non criteri: l'attesa che non si chiude (2) va
+nella direzione sicura; il rollback transitorio (3) è coerente con D2; la
+rilettura dopo la scadenza (4) è quella dichiarata dal LEGGIMI del candidato.
+
+Restano invariati e si rieseguono D1–D8, tutto ciò che elenca il
+completamento della preregistrazione di (a), le 24 prove J e le due suite
+adattate di ONDA-CLAUDE-20261208-03. S8 resta non coperto. Nessun C10.
+R3-020 HOLD.
+
+Stato: la prossima consegna di C09(a) non esiste ancora.
