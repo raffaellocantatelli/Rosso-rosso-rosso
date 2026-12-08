@@ -1250,20 +1250,28 @@
       "sha256": "09b20efa55c938ab8427c94430e2e6882dad7534e1e45c4ef1cbcb374cbd26d6"
     },
     "onda/ANCORE_PUBBLICHE.jsonl": {
-      "byte": 2864,
-      "sha256": "ea3ec87afd810862b7b9d59e06c647ca10dad8403a93c0d5d5af153e96ecd3a5"
+      "byte": 3429,
+      "sha256": "40fb5828c299d2505237f760e7aa29799ab13e97b3edd0acc264daaf6b7f093c"
     },
     "onda/LEGGIMI.md": {
       "byte": 2119,
       "sha256": "0f0a3d8b71fd94140eb36014d105c08ab635c64d77b89313f18b2405e73a4c8b"
     },
     "onda/RIESECUZIONI_ONDA.md": {
-      "byte": 45751,
-      "sha256": "47efdb9ab883376a3f079fa0543cdbe46011683d232e1af6408f4659bed716fd"
+      "byte": 56641,
+      "sha256": "dacb8c186feaddcdc036fbb39c1a44d793e58765efd102710c99613309387f15"
     },
     "onda/conftest.py": {
       "byte": 251,
       "sha256": "962c13160f45e35c24edc0c90203f1604b50174b6595ba136cfff83960ba2b46"
+    },
+    "onda/mutazioni_c09a.json": {
+      "byte": 40340,
+      "sha256": "c5c3407ceee6eec510ae88e2153920de48ed7a20bf18a2c1c1412f4431f1e221"
+    },
+    "onda/mutazioni_c09a.py": {
+      "byte": 7996,
+      "sha256": "740ee8ce488dc74ebc908a4658df352624a712b9d649e90690594b2e15051dbd"
     },
     "onda/mutazioni_indipendenti.json": {
       "byte": 3830,
@@ -1272,6 +1280,10 @@
     "onda/mutazioni_indipendenti.py": {
       "byte": 2999,
       "sha256": "2bfb15f74a4e05416683cde931a3b42c175d8de51bd7423b32043a46911d93c5"
+    },
+    "onda/test_c09_su_c09a.py": {
+      "byte": 3485,
+      "sha256": "9bb630ba65faa8426345a36d5d3cdb97dc8fa1d6afc5f4c9f434f12f6ca9b63a"
     },
     "onda/test_falsificatori_c06.py": {
       "byte": 12237,
@@ -1288,6 +1300,14 @@
     "onda/test_indipendente_c09.py": {
       "byte": 9754,
       "sha256": "e0529ad0f8e54be80e26b835225df8118adf9860663b569f761e26518432ff35"
+    },
+    "onda/test_indipendente_c09_su_c09a.py": {
+      "byte": 10973,
+      "sha256": "c62f0d33aa77e1ac7ad36721d37dd1dd23a9442f806afbde166c013a70a3b61a"
+    },
+    "onda/test_indipendente_c09a.py": {
+      "byte": 25609,
+      "sha256": "f72ece3da9c908d2332fe4c16f947b25334f970ed3727a2d800843d1e5e5ec7e"
     },
     "onda/test_integrativo_receipt_v2.py": {
       "byte": 3312,
@@ -1754,6 +1774,6 @@
       "sha256": "07a05650e7889ed8fc818361d1014b6817b1fd4617ec77b65751d08e1acfeacb"
     }
   },
-  "generato": "2026-12-08T09:40:58.709525+00:00",
+  "generato": "2026-12-08T18:11:33.273452+00:00",
   "origine": "Claudio Terzi [CT-LGAI-001]"
 }

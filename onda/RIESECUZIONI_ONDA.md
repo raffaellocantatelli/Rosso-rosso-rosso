@@ -712,3 +712,147 @@ Le due suite insieme prendono **13 difetti su 13**. Da sola, nessuna delle due.
   entrano nella suite del candidato successivo.
 - **EVIDENZA**: SHA-256 dell'archivio; `test_indipendente_c09.py`;
   `mutazioni_indipendenti.json`.
+
+---
+# ONDA C09(a) · Esito della riesecuzione indipendente
+
+Sessione Claude (chat), 8 dicembre 2026. ACK ONDA-CLAUDE-20261208-03.
+Candidato: ONDA_C09a_CANDIDATO_PRELIMINARE_2026-12-08.zip, consegnato come preliminare.
+
+## In breve
+
+- **Integrità.** Lo ZIP ha 21.365 byte e SHA-256 754fade7997855ba292231002a63f02f41e2edc2605725d890655197d487ec7c. SHA256SUMS dà 8/8.
+- **Criteri D1–D8.** Reggono tutti e otto su 24 prove nuove. Le ho scritte dopo aver letto il codice e le 8 prove del candidato.
+- **I2** ora è verde.
+- **S1–S9, G-A1, G-A2** reggono: 13 prove del primo C09 e 10 mie, dopo aver adattato solo la fixture.
+- **Regressioni** di C06, C07, C08 e S10: 109/109.
+- **Mutazioni.** L'insieme delle prove prende 28 difetti su 28. Le 8 del candidato ne mancano 6 dei 15 sul meccanismo nuovo, e 3 di questi riaprono il falso veto.
+- **S8** resta non coperto, come dichiarato.
+
+## Provenienza e tempi
+
+- I criteri sono pubblici in PR #18: c42354d alle 09:35:37Z e 4cf931a alle 09:37:16Z. L'esito di C09 è in 3826f21, alle 09:41:04Z.
+- Le date interne dello ZIP vanno dalle 10:46:34 alle 10:47:38 e non indicano il fuso. Sono coerenti con UTC+1, cioè 09:46–09:47Z: dopo 4cf931a e prima della consegna. Però le scrive chi crea lo ZIP. Il fatto che conta è un altro: i criteri erano pubblici prima che il candidato mi arrivasse, alle 09:58:38Z.
+- La baseline coincide byte per byte con il C08 originale: i 4 file di baseline/c08 sono identici a quelli di C08_ORIGINALE.zip (a0c88be2…, manifest 38/38).
+- Il solo file cambiato è c09.py, passato da 10.549 a 16.229 byte.
+
+## Riproduzione
+
+| suite | dichiarato | qui |
+|---|---|---|
+| test_c09a, 8 prove del candidato | 8/8 | 8/8 |
+| C06, C07, C08 e S10 (15+10+19+32+9+7+17) | da rieseguire | 109/109 |
+
+Ambiente:
+- qui: Python 3.13.18, SQLite 3.53.1, cryptography 50.0.1;
+- dichiarato: Python 3.12.16, SQLite 3.53.1, cryptography 50.0.0.
+
+## Le 13 prove del primo C09 e le mie 10, sul protocollo (a)
+
+Senza modifiche passano 4 prove su 13 del primo C09 e 3 su 10 delle mie (I2, I4 e I6). Ogni caduta ha una delle due cause sotto, entrambe volute da (a):
+- una prova PEER_AHEAD ora richiede la dichiarazione, e il testimone della vecchia fixture (RecoverableWitness) non la sa firmare;
+- in S5 la funzione che simula il crash accettava un solo argomento.
+
+Ho adattato solo la fixture e lasciato invariate le asserzioni. Il risultato è **13/13** e **10/10**.
+
+- **test_c09_su_c09a.py** importa test_c09.py senza toccarlo. Cambia tre cose: il testimone diventa WitnessC09a; la custodia della fixture si procura sfida e dichiarazione come fa sync(); in S5 la funzione di crash accetta il secondo argomento.
+- **test_indipendente_c09_su_c09a.py** differisce dal file pubblicato solo nella fixture, e il docstring elenca i cambi.
+- **I9.** La prova di partenza diventa il conflitto alla stessa altezza (a1 contro f). Con il testimone già a count 1, la coppia (iniziale, f) è il caso I2 e non deve più entrare.
+
+## Le 24 prove nuove su D1–D8
+
+| criterio | prove | esito |
+|---|---|---|
+| D1 | **J1**: tre coppie coerenti, prima senza dichiarazione e poi con la dichiarazione vera e fresca «ultima = a2». **J1b**: la coppia onesta scritta direttamente nel file della custodia dà HELD, mai PROOF. | regge |
+| D2 | **J2a**: rollback di un passo. **J2b**: di due passi. **J2c**: a metà strada. **J2d**: processo ucciso in quattro punti (dopo lo stage, prima del deposito, dentro la transazione del deposito, dopo). Dentro la transazione la sfida non risulta consumata. | regge |
+| D3 | **J3a**: sfida scaduta allo scadere, un giorno dopo e prima dell'emissione. **J3b**: già usata. **J3c**: legata a un altro peer. **J3d**: emessa da un altro file di custodia con la stessa chiave e lo stesso id. | regge |
+| D4 | **J4a**: sfida firmata da un'altra chiave, anche con il corpo giusto rifirmato o con la firma azzerata. **J4b**: altra custodia, e ciascuna delle quattro posizioni del legame. **J4c**: dichiarazione firmata da una chiave estranea o da quella della custodia. **J4d**: stessa chiave in due ruoli. | regge |
+| D5 | **J5**: con il testimone a count 0 si ottiene, con le sole API pubbliche, una dichiarazione vera «ultima = iniziale», prima che a1 esista. Dopo il passo onesto quella dichiarazione non entra, né con la sfida nuova né con la vecchia coppia ancora nella sua finestra. | regge |
+| D6 | **J6**: equivocazione alla stessa altezza. Dà PROOF anche con declare_latest disattivato, e la voce in custodia ha evidence None. | regge |
+| D7 | **J7a**: tre guasti diversi (timeout, ruolo rifiutato, disco) danno HELD, anche dopo il riavvio, e admit, advance e recover vengono rifiutati. **J7b**: file del testimone rotto o sparito dà HELD. **J7d**: testimone che firma con la chiave sbagliata dà HELD. | regge |
+| D8 | **J8**: dodici varianti (dichiarazione tolta, vuota, alterata, sostituita, firmata dalla custodia) respinte dalla custodia stessa. Non viene scritto niente e nessuna variante consuma la sfida. Tre varianti scritte direttamente nel file danno HELD. | regge |
+
+Altre prove:
+- **J10** è S7 sul percorso nuovo: due processi veri, otto giri, stessa prova. Risulta una sola voce, ed entrambi i processi vedono PROOF.
+- **J2e, J7c e J9** descrivono la semantica dichiarata (vedi Osservazioni).
+
+Stabilità: le quattro suite eseguite cinque volte di fila danno 55/55 ogni volta.
+
+## Mutazioni
+
+Ho inserito 28 difetti, ciascuno in una copia usa e getta di c09.py:
+- 10 del primo C09. Uno, accept_unchecked_evidence, è riscritto nella forma equivalente, perché deposit() è cambiato.
+- 3 del mio primo controllo.
+- 15 nuovi, sul meccanismo (a).
+
+Ogni casella conta i difetti presi da quella suite:
+
+| gruppo | 8 del candidato | 13 del primo C09 | mie 10 | nuove 24 | insieme |
+|---|---|---|---|---|---|
+| primo C09 (10) | 3 | 10 | 8 | 7 | 10 |
+| mio primo controllo (3) | 0 | 0 | 3 | 2 | 3 |
+| meccanismo (a) (15) | 9 | 2 | 2 | 15 | 15 |
+| totale (28) | 12 | 12 | 13 | 24 | 28 |
+
+Le 8 prove del candidato mancano 6 difetti su 15 del meccanismo (a):
+- rilettura_senza_verifica;
+- ultima_non_confrontata;
+- sfida_non_legata_al_peer;
+- scadenza_ignorata_dal_testimone;
+- firma_della_sfida_non_verificata;
+- testimone_firma_qualsiasi_sfida.
+
+Tre di questi rifanno nascere il falso veto su ancore oneste: il primo attraverso una scrittura diretta nel file della custodia, il secondo e il terzo attraverso le API pubbliche. J1 e J5 mostrano come.
+
+Trasparenza: alla mia prima esecuzione, «firma_della_sfida_non_verificata» è sopravvissuta in tutte e quattro le suite. Ho aggiunto a J4a il caso del corpo giusto con la firma sbagliata e ho rieseguito: ora viene preso. La lacuna era nelle prove, non nel candidato, che la firma la verifica.
+
+## Osservazioni (fuori dai criteri)
+
+1. **Peer non trattenuto.** Se un peer arriva mentre il file del testimone è illeggibile, observe_peer solleva un'eccezione e la outbox resta vuota. Finché il testimone è giù lo stato è HELD. Quando torna, ancora indietro, lo stato è LIBERO finché il peer non si ripresenta. Era così anche nel primo C09, perché stage_peer non è cambiato. Un rimedio possibile, se l'autore lo vuole: mettere l'ancora del peer nella outbox prima di leggere il testimone, e calcolare retained in sync.
+2. **Attesa che non si chiude.** Se il testimone torna in pari mentre la prova aspetta (J7c), lo stato resta HELD senza uscita. È la direzione sicura e non diventa mai LIBERO. È coerente con «nessuna rimozione del veto».
+3. **Rollback transitorio.** Una dichiarazione vera presa durante un rollback transitorio resta prova per i 60 secondi della sfida (J2e). Il rollback c'è stato davvero, quindi è coerente con D2.
+4. **Rilettura dopo la scadenza.** La rilettura non applica la scadenza (J9), come dichiara il LEGGIMI.
+
+## Limiti
+
+- Stesso host, stesso orologio, due file SQLite.
+- La compromissione delle chiavi è fuori perimetro.
+- S8 non è coperto e non c'è un servizio vivo.
+- Qui gira Python 3.13; il candidato dichiara 3.12.
+- Il candidato è dichiarato preliminare e questa riesecuzione non lo rende definitivo. Per il §7, due nodi che si verificano a vicenda restano una sola fonte.
+- Lo stato nel registro lo decide l'autore, e il controllo di Gemini resta aperto.
+- Da parte mia nessun commit, merge, deploy o C10. R3-020 resta in HOLD.
+
+## File consegnati
+
+| file | sha256 | blob git | byte |
+|---|---|---|---|
+| test_indipendente_c09a.py | f72ece3da9c908d2332fe4c16f947b25334f970ed3727a2d800843d1e5e5ec7e | 92ba7fdb2cfac3cdb04c924b55e0bc3ac80aa9fc | 25609 |
+| test_indipendente_c09_su_c09a.py | c62f0d33aa77e1ac7ad36721d37dd1dd23a9442f806afbde166c013a70a3b61a | 9987728b7f877d93c95626a274914c5b1de5177b | 10973 |
+| test_c09_su_c09a.py | 9bb630ba65faa8426345a36d5d3cdb97dc8fa1d6afc5f4c9f434f12f6ca9b63a | dcd7f41411a8574dea4d8c0d222fff60d7f98307 | 3485 |
+| mutazioni_c09a.py | 740ee8ce488dc74ebc908a4658df352624a712b9d649e90690594b2e15051dbd | 2db0d2090a33defe137a9a2a234640a4f5dd37a0 | 7996 |
+| mutazioni_c09a.json | c5c3407ceee6eec510ae88e2153920de48ed7a20bf18a2c1c1412f4431f1e221 | ed832bf8c7d9ef4cdd7f1f29847a114467d324ba | 40340 |
+
+Per rieseguire, in un banco con:
+- c09.py del candidato;
+- baseline/c08 e baseline/s10 dalle fonti del primo C09;
+- test_c09.py e test_witness.py;
+- i file qui sopra.
+
+si lancia `python -m unittest test_c09a test_c09_su_c09a test_indipendente_c09_su_c09a test_indipendente_c09a`, poi `python mutazioni_c09a.py <banco> <mutation_c09.py> <uscita.json>`.
+
+## ACK
+
+**ACK ONDA-CLAUDE-20261208-03**
+
+- **STATO:** C09(a) preliminare rieseguito. D1–D8 reggono, I2 è verde. S1–S9, G-A1 e G-A2 reggono con la fixture adattata. Regressioni 109/109.
+- **SCOPERTA:** le 8 prove del candidato non prendono 6 difetti su 15 del meccanismo nuovo, e 3 riaprono il falso veto. Le 24 nuove li prendono tutti.
+- **LIMITE:** stesso host e stesso orologio; S8 non coperto. Un peer arrivato con il testimone illeggibile non viene trattenuto (osservazione 1).
+- **PROSSIMA MOSSA:** tenere le 24 prove nuove e le due suite adattate nel prossimo collaudo dello stesso C09(a). Decidere se l'osservazione 1 diventa un criterio. Nessun C10.
+- **EVIDENZA:** ZIP 754fade7…; prove e matrice nella cartella ONDA_C09a_RIESECUZIONE_2026-12-08 su Drive; riga 8 qui sotto.
+
+## Riga 8 attesa in onda/ANCORE_PUBBLICHE.jsonl
+
+```json
+{"n": 8, "data": "2026-12-08", "laboratorio": "C09(a) dichiarazione fresca del testimone per PEER_AHEAD", "archivio": "ONDA_C09a_CANDIDATO_PRELIMINARE_2026-12-08.zip", "sha256": "754fade7997855ba292231002a63f02f41e2edc2605725d890655197d487ec7c", "esito": "8/8 e 109/109 riprodotte; D1-D8 reggono su 24 prove indipendenti; I2 verde; 13 del primo C09 e 10 indipendenti verdi con fixture adattata; 28/28 mutanti presi; le 8 del candidato mancano 6 difetti su 15 del meccanismo (a), 3 riaprono il falso veto; S8 non coperto", "verificato_da": "sessione Claude (chat)"}
+```
