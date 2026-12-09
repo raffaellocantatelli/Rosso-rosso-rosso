@@ -294,6 +294,155 @@ def misura(prog):
     return ris
 
 
+# ===========================================================================
+# I DUE ASSI: idea e realizzazione.
+# `costruisci` calcola le sezioni; `riorganizza` le dispone sotto i due assi.
+# Le sezioni NON vengono duplicate: ognuna sta sotto un asse solo. Metterne
+# una sotto tutti e due sarebbe la malattia delle copie (CLAUDE.md §6), al
+# primo cambio una delle due direbbe i numeri di ieri.
+# ===========================================================================
+
+MATERIALI = [
+    {"voce": "vetro", "specifica": (
+        "float extra-chiaro (basso tenore di ferro), 6 mm, ricotto, bordi "
+        "lucidati a filo piatto"),
+     "perche": ("non temprato: la tempra introduce distorsione a onda e "
+                "iridescenze che qui competono con l'effetto. Se la norma "
+                "impone il vetro di sicurezza, stratificato 3+3 extra-chiaro "
+                "con PVB trasparente, +0,76 mm ininfluente")},
+    {"voce": "stampa sul vetro", "specifica": (
+        "faccia 2 (interna, verso l'intercapedine). Smalto ceramico nero "
+        "cotto, oppure UV con primer. Densita' ottica >= 2,0"),
+     "perche": ("sulla faccia 2 l'inchiostro e' protetto e la lastra che "
+                "viene dopo sposta tutto allo stesso modo, quindi non entra "
+                "nell'allineamento")},
+    {"voce": "plexiglas", "specifica": (
+        "PMMA colato, non estruso, 5 mm, bianco opaco. Misura calcolata dal "
+        "passo: vedi configurazioni"),
+     "perche": "l'estruso ha disomogeneita' di spessore"},
+    {"voce": "stampa sul plexi", "specifica": (
+        "prima superficie, quella rivolta all'intercapedine. Nero UV opaco e "
+        "MATT, gloss <= 15 GU"),
+     "perche": ("il lucido aggiunge una quarta superficie speculare che "
+                "riflette la lastra davanti. In prima superficie la distanza "
+                "efficace e' 50,00 mm esatti")},
+    {"voce": "distanziali", "specifica": (
+        "4 colonne tornite, 50,0 mm +/- 0,2, acciaio o alluminio anodizzato "
+        "nero, forate sul plexi e non sul vetro"),
+     "perche": "forare il vetro stampato e' un rischio che non serve correre"},
+    {"voce": "peso e fissaggio", "specifica": (
+        "vetro 7,2 kg + plexi ~3,5 kg + ferramenta, circa 11 kg. Fissaggi a "
+        "parete dimensionati per 60 kg"),
+     "perche": "coefficiente 4 piu' il peso proprio"},
+]
+
+DECISIONI = [
+    {"n": 1, "cosa": "due foto, non una foto e una griglia",
+     "di_chi_e": "dell'autore, 09/09/2026 - corregge una mia scelta",
+     "dove_sta_il_conto": "realizzazione.ottica.moire.due_foto_invece_di_foto_piu_griglia"},
+    {"n": 2, "cosa": "l'angolo si da' ruotando il plexi al montaggio, non stampandolo",
+     "di_chi_e": "mia, mai contestata",
+     "dove_sta_il_conto": "realizzazione.montaggio"},
+    {"n": 3, "cosa": "il margine del plexi si calcola da parallasse e rotazione, "
+                     "e dev'essere un numero intero di passi",
+     "di_chi_e": "mia, dopo aver visto il bordo guasto nel video",
+     "dove_sta_il_conto": "realizzazione.geometria.plexiglas"},
+    {"n": 4, "cosa": "testa intera nel quadro con margine, su fondo grigio uniforme "
+                     "anch'esso retinato",
+     "di_chi_e": "dell'autore, 09/09/2026 - corregge il mio taglio strettissimo",
+     "dove_sta_il_conto": "realizzazione.immagine.inquadratura"},
+    {"n": 5, "cosa": "la scala dei toni e' ancorata a valori fissi, non normalizzata "
+                     "sui percentili",
+     "di_chi_e": "mia, forzata dalla decisione 4",
+     "dove_sta_il_conto": "realizzazione.immagine.scala_dei_toni_ancorata"},
+    {"n": 6, "cosa": "soggetto Raffaello Cantarelli, immagine raffaello_05 scelta fra "
+                     "sei candidate tutte idonee",
+     "di_chi_e": "dell'autore, 09/09/2026",
+     "dove_sta_il_conto": "idea.soggetto"},
+]
+
+
+def _stato(prog):
+    """Dove sta davvero il lavoro. Letto dal repository, non dichiarato."""
+    import subprocess
+    def g(*a):
+        try:
+            return subprocess.run(["git"] + list(a), cwd=QUI, capture_output=True,
+                                  text=True, timeout=10).stdout.strip()
+        except Exception:                                   # noqa: BLE001
+            return ""
+    finale = sorted(f for f in os.listdir(USCITA) if "finale" in f) \
+        if os.path.isdir(USCITA) else []
+    return {
+        "ultimo_commit": g("log", "-1", "--format=%h %ci"),
+        "ramo": g("rev-parse", "--abbrev-ref", "HEAD"),
+        "fatto": [
+            "ottica calcolata e falsificata (4 casi + renderer incrociato)",
+            "collaudo delle immagini eseguibile, con la finestra tonale derivata",
+            "sei candidate collaudate, tutte idonee, la 05 scelta dall'autore",
+            "file di stampa generabili con un comando",
+            "simulatore pubblicato",
+        ],
+        "manca": [
+            {"cosa": "le immagini con l'inquadratura nuova (testa intera, fondo grigio)",
+             "chi": "l'autore, fuori da qui",
+             "perche_blocca": ("una foto gia' tagliata stretta non contiene "
+                               "orecchie e capelli: non si recupera ritagliando")},
+            {"cosa": "il provino 300 x 400 mm",
+             "chi": "lo stampatore",
+             "perche_blocca": "e' l'unica cosa che chiude i quattro UNKNOWN"},
+        ],
+        "file_di_stampa_finali_presenti": bool(finale),
+        "nota": ("i file *finale* non sono versionati: contengono il volto, e "
+                 "mostrare l'opera non e' distribuirne le matrici. In un "
+                 "container nuovo vanno rigenerati con collaudo.py --stampa"),
+    }
+
+
+def riorganizza(d, prog):
+    """Dispone le sezioni calcolate sotto i due assi: idea e realizzazione."""
+    pr, mo, im = d["principio"], d["moire"], d["immagine"]
+    return {
+        "documento": d["documento"],
+        "idea": {
+            "in_una_frase": pr["una_riga"],
+            "concetto_dell_autore": pr["concetto_dell_autore"],
+            "meccanismo": pr["meccanismo"],
+            "la_frase_che_regge_l_opera": pr["frase_che_regge_l_opera"],
+            "cosa_succede_a_chi_guarda": {
+                "direzione_del_movimento": pr["direzione_del_movimento"],
+                "soglia_di_identita": mo["soglia_di_identita"],
+                "le_due_distanze": d["leggibilita"],
+            },
+            "soggetto": dict(im["soggetto"],
+                             scelta_dell_autore=im["scelta_dell_autore"],
+                             sull_identita_visiva=im["sull_identita_visiva"]),
+            "le_decisioni": DECISIONI,
+        },
+        "realizzazione": {
+            "stato": _stato(prog),
+            "geometria": d["geometria"],
+            "configurazioni": d["configurazioni"],
+            "materiali": MATERIALI,
+            "ottica": {
+                "moire": mo,
+                "movimento": d["movimento"],
+                "riflessi": d["riflessi"],
+            },
+            "immagine": {k: v for k, v in im.items()
+                         if k not in ("soggetto", "scelta_dell_autore",
+                                      "sull_identita_visiva")},
+            "file_di_stampa": d["file_di_stampa"],
+            "file_derivati_da_un_immagine": d["file_derivati_da_un_immagine"],
+            "montaggio": d["montaggio"],
+            "tolleranze": d["tolleranze"],
+            "pipeline": d["pipeline"],
+            "verifica": d["verifica"],
+            "aperto": d["aperto"],
+        },
+    }
+
+
 def costruisci(prog, misure):
     a_gradi = math.degrees(prog.alpha)
     d, i = fantasma(prog)
@@ -784,10 +933,12 @@ def costruisci(prog, misure):
 
 # ---------------------------------------------------------------- il brief
 def scrivi_brief(d):
-    im = d["immagine"]
+    im = dict(d["realizzazione"]["immagine"],
+              soggetto=d["idea"]["soggetto"],
+              sull_identita_visiva=d["idea"]["soggetto"]["sull_identita_visiva"])
     s = im["soggetto"]
     t = s["tratti_fisici_canonici"]
-    cfg = d["configurazioni"]["in_uso"]
+    cfg = d["realizzazione"]["configurazioni"]["in_uso"]
     r = ["# Brief per l'immagine — il viso di Raffaello",
          "",
          "**Origine protetta: Claudio Terzi [CT-LGAI-001].**",
@@ -896,7 +1047,8 @@ def main():
     if a.verifica:
         if not vecchio:
             print("progetto.json non esiste."); return 2
-        nuovo = costruisci(prog, vecchio.get("verifica", {}))
+        nuovo = riorganizza(costruisci(prog, vecchio.get(
+            "realizzazione", {}).get("verifica", {})), prog)
         for k in ("documento",):
             nuovo.pop(k, None); vecchio_k = dict(vecchio); vecchio_k.pop(k, None)
         uguale = json.dumps(nuovo, sort_keys=True) == json.dumps(
@@ -905,8 +1057,9 @@ def main():
                                   if uguale else "E' INVECCHIATO: rigeneralo."))
         return 0 if uguale else 2
 
-    misure = vecchio.get("verifica", {}) if a.senza_misura else misura(prog)
-    d = costruisci(prog, misure)
+    misure = (vecchio.get("realizzazione", {}).get("verifica", {})
+              if a.senza_misura else misura(prog))
+    d = riorganizza(costruisci(prog, misure), prog)
     with open(JSON_PATH, "w", encoding="utf-8") as f:
         json.dump(d, f, indent=2, ensure_ascii=False)
         f.write("\n")

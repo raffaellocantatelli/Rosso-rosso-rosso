@@ -132,6 +132,10 @@ seconda diventa 53,36 (il PMMA rifrange) e compare un fantasma della griglia
 
 ## 3. Distinta
 
+> **La distinta canonica sta in `progetto.json` → `realizzazione.materiali`**,
+> con il *perché* di ogni voce. La tabella qui sotto è una vista: se le due
+> divergono, vince il JSON — è generato, questa è scritta a mano.
+
 | | |
 |---|---|
 | **Vetro** | float extra-chiaro (basso ferro), **6 mm**, ricotto, bordi lucidati a filo piatto. Non temprato: distorsione a onda e iridescenze competono con l'effetto. Se serve vetro di sicurezza: stratificato 3+3 extra-chiaro, PVB trasparente (+0,76 mm, ininfluente) |

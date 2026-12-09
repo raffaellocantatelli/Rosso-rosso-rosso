@@ -23,7 +23,10 @@ da uno sbagliato.
 
 | | |
 |---|---|
-|  `PROGETTO_DEFINITIVO.md` | **quello che va allo stampatore e al montatore.** Materiali, tolleranze, angolo, luce, collaudo |
+| `progetto.json` | **il progetto per una macchina, su due assi: `idea` e `realizzazione`.** Ogni numero, la distinta, lo stato, gli esiti misurati. Generato, non scritto |
+| `progetto.py` | il generatore di `progetto.json` e di `BRIEF_GEMINI.md`. Unica fonte |
+| `PROGETTO_DEFINITIVO.md` | **il progetto per una persona.** Le decisioni, distinta, tolleranze, montaggio, luce, sequenza |
+| `BRIEF_GEMINI.md` | **l'immagine.** Il prompt e il criterio eseguibile per accettarla o rifarla. *Generato da `progetto.py`* |
 | `ottica.py` | la fisica: parallasse con rifrazione, moiré da vettore d'onda esatto, Fresnel. Nessun numero del progetto nasce altrove |
 | `collaudo.py` | **il filtro sulle immagini candidate.** Le misura tutte, le classifica, dice a che ampiezza tonale reggono e produce il contatto dei due stati |
 | `viso.py` | il viso come superficie 3D illuminata, non come disegno. Accetta anche una fotografia |
@@ -41,6 +44,7 @@ da uno sbagliato.
 
 ```bash
 python3 progetto.py                   # rigenera progetto.json e il brief
+python3 progetto.py --verifica        # il JSON e' ancora quello del codice?
 python3 progetto.py --verifica        # il JSON e' ancora quello del codice?
 python3 ottica.py                     # la tavola completa dei numeri
 python3 verifica_ottica.py --suite    # i 4 casi, incluso quello di controllo
