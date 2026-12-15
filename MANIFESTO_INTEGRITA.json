@@ -46,8 +46,8 @@
       "sha256": "d76e9c2038bc7d7b149e3ae6b4034ed43f750eef307b395beefb0366a4bd4589"
     },
     "PROSSIMO_PASSO.md": {
-      "byte": 17688,
-      "sha256": "99c0b831e8170820c21dbd81fdc80b3b1d3815ce1acac47e53fe4e129100495c"
+      "byte": 19395,
+      "sha256": "014680a829fdb6dbab41bd08341786f69b1432a1b2a497a387fb196be2894a74"
     },
     "R3_DECISIONI_E_PROTOCOLLO_2026-08-10.md": {
       "byte": 291,
@@ -1146,8 +1146,8 @@
       "sha256": "a965aa4505f29809254954bab07ea119131e76af52da4cd88127cbf5d2c6c491"
     },
     "memoria/REGISTRO_NODI.jsonl": {
-      "byte": 24799,
-      "sha256": "2329740dd1f343ffe16cd509fc3d07710837d07db39b25787eb49b9fb7bac07c"
+      "byte": 25022,
+      "sha256": "a7d2dcb8bdfc0ca5f072dd3afbffae87d4fca28d87cb3b8df12a50d852f8d0fa"
     },
     "memoria/SAR_CONSERVARE_TRASMETTERE_2026-08-23.md": {
       "byte": 9861,
@@ -1782,6 +1782,6 @@
       "sha256": "07a05650e7889ed8fc818361d1014b6817b1fd4617ec77b65751d08e1acfeacb"
     }
   },
-  "generato": "2026-12-15T09:59:26.446948+00:00",
+  "generato": "2026-12-15T10:03:29.301119+00:00",
   "origine": "Claudio Terzi [CT-LGAI-001]"
 }

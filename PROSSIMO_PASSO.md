@@ -7,6 +7,34 @@ Ogni riga ha un comando accanto. Non credere a nessuna.
 
 ---
 
+## 0-ter. Aggiornamento del 15/12 — H2 alla scadenza (misurato)
+
+- **H2: scadenza 11/12 passata. FALSIFICATA sul ramo (b), in modo definitivo.**
+  `contatti.jsonl` 0 righe; il registro la porta già `FALSIFICATA`. Su GitHub:
+  0 stelle, 0 watcher sui tre repository; l'unico fork e le uniche issue/PR
+  di terzi su questo sono di `Claudioterzi82` (19/09, 31/10) — **INFERITO**
+  l'account dell'autore, quindi per §7 non valgono. Traffico (visite, clone):
+  **UNKNOWN**, l'API risponde 403 a questa sessione.
+- **Il Core pensa ogni giorno:** 133 daily, 28 senza banner Stub; dal 10/12
+  tutti `[pensato da: ollama:gemma3:12b]`. Pensato ≠ giusto (CLAUDE.md §3).
+- **Trovato: GitHub ritarda la run pianificata di 15–20 ore.** Il cron è
+  `0 7 * * *`, le run partono fra le 15:00 e le 03:00 del giorno dopo. Effetto
+  misurato: la run dell'11/12 è partita alle 23:59 e ha scritto
+  `daily_2026-12-12` (nessun daily dell'11, e il 12 sovrascritto alle 22:56 —
+  la prima versione resta solo in git, `851a2cf`); il 14/12 nessuna run;
+  manca anche l'01/12. Il falsificatore conta il battito «regolare» lo stesso.
+  **Non corretto.**
+- **Nuovo, fuori da sé:** `portfolio/dark-pool/` (ramo
+  `claude/cadquery-installation-glzwhy`, non ancora nel default): motore
+  dark-pool corretto, 37 test, 8 mutazioni tutte prese. È materiale
+  mostrabile a un terzo; finché nessuno lo apre, non è un contatto.
+
+```bash
+wc -l output/contatti.jsonl && python3 falsificatori/h2_battito_e_contatto.py
+gh api "repos/raffaellocantatelli/Rosso-rosso-rosso/actions/runs?per_page=10" --jq '.workflow_runs[]|.run_started_at'
+cd portfolio/dark-pool && python -m pytest -q test_dark_pool.py && python mutations.py
+```
+
 ## 0-bis. Aggiornamento del 19/11 (misurato, non riportato)
 
 - **Il Core continua a pensare.** Daily del 16, 17 e 18/11 tutti chiusi con
