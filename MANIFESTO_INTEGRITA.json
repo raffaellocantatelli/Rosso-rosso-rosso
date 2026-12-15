@@ -1146,8 +1146,8 @@
       "sha256": "a965aa4505f29809254954bab07ea119131e76af52da4cd88127cbf5d2c6c491"
     },
     "memoria/REGISTRO_NODI.jsonl": {
-      "byte": 24346,
-      "sha256": "7e2468233bfbd44a6aab8d3ce90565132e79a02ca8b6e9d4045208ec68fa6178"
+      "byte": 24799,
+      "sha256": "2329740dd1f343ffe16cd509fc3d07710837d07db39b25787eb49b9fb7bac07c"
     },
     "memoria/SAR_CONSERVARE_TRASMETTERE_2026-08-23.md": {
       "byte": 9861,
@@ -1284,6 +1284,34 @@
     "pesi_progetto.py": {
       "byte": 7677,
       "sha256": "1f5b9dfe20d39a83377b354865e844179d26dd02f692a7961970411adaac90b0"
+    },
+    "portfolio/dark-pool/README.md": {
+      "byte": 4162,
+      "sha256": "e4ff1b2b55aa93ff80f8173249d228f551f7c13e6f9d832440ddd870216a48b2"
+    },
+    "portfolio/dark-pool/commitment.py": {
+      "byte": 1953,
+      "sha256": "12eb019eee3086d97d668771861c5d0871ba4034dde135ff2950afd87f9e30a2"
+    },
+    "portfolio/dark-pool/dark_pool.py": {
+      "byte": 12535,
+      "sha256": "0fa420e44ef58068899a800e3aa51f8bebc96bf0efbf08f2a253042e5ffdb4c6"
+    },
+    "portfolio/dark-pool/demo.py": {
+      "byte": 2192,
+      "sha256": "680bdece607e2604cf2ea959c699878729f6febe72f9519cffdfed4008f5b359"
+    },
+    "portfolio/dark-pool/mutations.py": {
+      "byte": 2297,
+      "sha256": "cb08e5965e93e9aeec3d740d779a2664f37e73ad61f077cd3900ec88e855a7ee"
+    },
+    "portfolio/dark-pool/test_dark_pool.py": {
+      "byte": 8058,
+      "sha256": "1680b5da91198184025e2c4f24b0e8ef38448ae8ff3a4e5894e94846bc008340"
+    },
+    "portfolio/dark-pool/v0/dex_dark_pool.py": {
+      "byte": 9599,
+      "sha256": "44d0c020558d732c0d7ce6fb69f5c7300320ef7ec5f310476db7c95ccf5d068d"
     },
     "protocollo-rosso-bot/.env.example": {
       "byte": 453,
@@ -1754,6 +1782,6 @@
       "sha256": "07a05650e7889ed8fc818361d1014b6817b1fd4617ec77b65751d08e1acfeacb"
     }
   },
-  "generato": "2026-12-08T15:14:28.801720+00:00",
+  "generato": "2026-12-15T09:59:26.446948+00:00",
   "origine": "Claudio Terzi [CT-LGAI-001]"
 }
