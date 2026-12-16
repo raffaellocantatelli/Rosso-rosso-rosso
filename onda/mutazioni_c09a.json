@@ -1,0 +1,1360 @@
+{
+  "intatto": {
+    "test_c09a": {
+      "esito": "OK",
+      "eseguite": 8,
+      "fail": [],
+      "error": []
+    },
+    "test_c09_su_c09a": {
+      "esito": "OK",
+      "eseguite": 13,
+      "fail": [],
+      "error": []
+    },
+    "test_indipendente_c09_su_c09a": {
+      "esito": "OK",
+      "eseguite": 10,
+      "fail": [],
+      "error": []
+    },
+    "test_indipendente_c09a": {
+      "esito": "OK",
+      "eseguite": 24,
+      "fail": [],
+      "error": []
+    }
+  },
+  "mutanti": [
+    {
+      "origine": "primo C09",
+      "difetto": "S1/S2 ignore_authentic_custody_evidence",
+      "suite": {
+        "test_c09a": {
+          "fail": [
+            "test_D2_authorized_backup_recovery_distinguishes_fresh_head",
+            "test_D6_same_height_conflict_needs_no_declaration",
+            "test_D7_signer_unavailable_is_hold"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_c09_su_c09a": {
+          "fail": [
+            "test_G_A1_fresh_empty_custody_does_not_override_authentic_peer",
+            "test_G_A2_signed_growing_but_incompatible_prefix",
+            "test_S1_local_record_removed_remote_evidence_remains",
+            "test_S2_witness_and_local_guard_restore_before_alarm",
+            "test_S5_real_exit_before_replica_and_after_replica_before_ack",
+            "test_S6_custody_only_rollback",
+            "test_S7_two_actual_writers",
+            "test_S8_joint_restore_limit_is_observable",
+            "test_S9_recovery_under_veto_does_not_write"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09_su_c09a": {
+          "fail": [
+            "test_I10_GA1_peer_autentico_con_custodia_irraggiungibile",
+            "test_I1_S1_allarme_vero_nel_testimone_poi_cancellato",
+            "test_I3_S4_stessa_prova_riserializzata_e_da_due_guard",
+            "test_I7_S6_custodia_sostituita_con_storia_di_pari_lunghezza",
+            "test_I9_S9_recupero_senza_prove_peer"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09a": {
+          "fail": [
+            "test_J10_S7_due_processi_veri_sulla_stessa_prova",
+            "test_J2a_D2_rollback_di_un_passo",
+            "test_J2b_D2_rollback_di_due_passi",
+            "test_J2c_D2_rollback_a_meta_strada",
+            "test_J2d_D2_processo_che_muore_in_quattro_punti",
+            "test_J2e_semantica_rollback_transitorio_vale_finche_la_sfida_e_aperta",
+            "test_J6_D6_conflitto_alla_stessa_altezza_senza_dichiarazione",
+            "test_J7a_D7_testimone_che_non_firma_resta_hold",
+            "test_J7b_D7_file_del_testimone_illeggibile_o_sparito",
+            "test_J8_D8_dichiarazione_tolta_alterata_o_sostituita",
+            "test_J9_semantica_rilettura_dopo_la_scadenza_resta_prova"
+          ],
+          "error": [],
+          "timeout": false
+        }
+      },
+      "preso_da_asserzione": {
+        "test_c09a": true,
+        "test_c09_su_c09a": true,
+        "test_indipendente_c09_su_c09a": true,
+        "test_indipendente_c09a": true
+      },
+      "preso": {
+        "test_c09a": true,
+        "test_c09_su_c09a": true,
+        "test_indipendente_c09_su_c09a": true,
+        "test_indipendente_c09a": true
+      }
+    },
+    {
+      "origine": "primo C09",
+      "difetto": "S3 mislabeled_unverifiable",
+      "suite": {
+        "test_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_c09_su_c09a": {
+          "fail": [
+            "test_G_A2_signed_growing_but_incompatible_prefix",
+            "test_S3_unavailable_malformed_wrong_key_wrong_identity_and_replay_hold",
+            "test_S6_custody_only_rollback"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09_su_c09a": {
+          "fail": [
+            "test_I10_GA1_peer_autentico_con_custodia_irraggiungibile",
+            "test_I5_S3_voci_manomesse_sotto_firma_valida",
+            "test_I6_S3_file_di_custodia_sparito_o_corrotto",
+            "test_I7_S6_custodia_sostituita_con_storia_di_pari_lunghezza",
+            "test_I9_S9_recupero_senza_prove_peer"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09a": {
+          "fail": [
+            "test_J1b_D1_coppia_coerente_scritta_nel_file_non_diventa_prova",
+            "test_J4a_D4_sfida_firmata_da_unaltra_chiave",
+            "test_J8_D8_dichiarazione_tolta_alterata_o_sostituita"
+          ],
+          "error": [
+            "test_J1b_D1_coppia_coerente_scritta_nel_file_non_diventa_prova",
+            "test_J4a_D4_sfida_firmata_da_unaltra_chiave",
+            "test_J8_D8_dichiarazione_tolta_alterata_o_sostituita"
+          ],
+          "timeout": false
+        }
+      },
+      "preso_da_asserzione": {
+        "test_c09a": false,
+        "test_c09_su_c09a": true,
+        "test_indipendente_c09_su_c09a": true,
+        "test_indipendente_c09a": true
+      },
+      "preso": {
+        "test_c09a": false,
+        "test_c09_su_c09a": true,
+        "test_indipendente_c09_su_c09a": true,
+        "test_indipendente_c09a": true
+      }
+    },
+    {
+      "origine": "primo C09",
+      "difetto": "S4 accept_unchecked_evidence (adattato)",
+      "suite": {
+        "test_c09a": {
+          "fail": [
+            "test_D2_authorized_backup_recovery_distinguishes_fresh_head",
+            "test_D3_expired_and_consumed_nonce",
+            "test_D7_signer_unavailable_is_hold",
+            "test_D8_invalid_declaration_not_committed"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_c09_su_c09a": {
+          "fail": [
+            "test_G_A1_fresh_empty_custody_does_not_override_authentic_peer",
+            "test_S2_witness_and_local_guard_restore_before_alarm",
+            "test_S4_invalid_foreign_coherent_and_exact_repeat",
+            "test_S5_real_exit_before_replica_and_after_replica_before_ack",
+            "test_S7_two_actual_writers",
+            "test_S8_joint_restore_limit_is_observable",
+            "test_S9_recovery_under_veto_does_not_write"
+          ],
+          "error": [
+            "test_G_A2_signed_growing_but_incompatible_prefix",
+            "test_S6_custody_only_rollback"
+          ],
+          "timeout": false
+        },
+        "test_indipendente_c09_su_c09a": {
+          "fail": [
+            "test_I10_GA1_peer_autentico_con_custodia_irraggiungibile",
+            "test_I1_S1_allarme_vero_nel_testimone_poi_cancellato",
+            "test_I2_S4_coppia_coerente_di_ancore_oneste",
+            "test_I4_S4_prova_firmata_da_un_altro_testimone",
+            "test_I8_S7_due_scrittori_veri_venti_volte"
+          ],
+          "error": [
+            "test_I3_S4_stessa_prova_riserializzata_e_da_due_guard",
+            "test_I5_S3_voci_manomesse_sotto_firma_valida",
+            "test_I7_S6_custodia_sostituita_con_storia_di_pari_lunghezza"
+          ],
+          "timeout": false
+        },
+        "test_indipendente_c09a": {
+          "fail": [
+            "test_J10_S7_due_processi_veri_sulla_stessa_prova",
+            "test_J1_D1_coppie_coerenti_senza_o_con_dichiarazione_non_indietro",
+            "test_J2a_D2_rollback_di_un_passo",
+            "test_J2b_D2_rollback_di_due_passi",
+            "test_J2c_D2_rollback_a_meta_strada",
+            "test_J2d_D2_processo_che_muore_in_quattro_punti",
+            "test_J2e_semantica_rollback_transitorio_vale_finche_la_sfida_e_aperta",
+            "test_J3a_D3_sfida_scaduta_o_non_ancora_valida",
+            "test_J3d_D3_sfida_emessa_da_un_altro_file_di_custodia",
+            "test_J7a_D7_testimone_che_non_firma_resta_hold",
+            "test_J7b_D7_file_del_testimone_illeggibile_o_sparito",
+            "test_J8_D8_dichiarazione_tolta_alterata_o_sostituita",
+            "test_J9_semantica_rilettura_dopo_la_scadenza_resta_prova"
+          ],
+          "error": [
+            "test_J3a_D3_sfida_scaduta_o_non_ancora_valida",
+            "test_J3b_D3_sfida_gia_usata"
+          ],
+          "timeout": false
+        }
+      },
+      "preso_da_asserzione": {
+        "test_c09a": true,
+        "test_c09_su_c09a": true,
+        "test_indipendente_c09_su_c09a": true,
+        "test_indipendente_c09a": true
+      },
+      "preso": {
+        "test_c09a": true,
+        "test_c09_su_c09a": true,
+        "test_indipendente_c09_su_c09a": true,
+        "test_indipendente_c09a": true
+      }
+    },
+    {
+      "origine": "primo C09",
+      "difetto": "S4/S5 remove_deposit_idempotence",
+      "suite": {
+        "test_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_c09_su_c09a": {
+          "fail": [
+            "test_S4_invalid_foreign_coherent_and_exact_repeat"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09_su_c09a": {
+          "fail": [
+            "test_I3_S4_stessa_prova_riserializzata_e_da_due_guard"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09a": {
+          "fail": [
+            "test_J6_D6_conflitto_alla_stessa_altezza_senza_dichiarazione"
+          ],
+          "error": [],
+          "timeout": false
+        }
+      },
+      "preso_da_asserzione": {
+        "test_c09a": false,
+        "test_c09_su_c09a": true,
+        "test_indipendente_c09_su_c09a": true,
+        "test_indipendente_c09a": true
+      },
+      "preso": {
+        "test_c09a": false,
+        "test_c09_su_c09a": true,
+        "test_indipendente_c09_su_c09a": true,
+        "test_indipendente_c09a": true
+      }
+    },
+    {
+      "origine": "primo C09",
+      "difetto": "S5/G-A1 ignore_pending_replica",
+      "suite": {
+        "test_c09a": {
+          "fail": [
+            "test_D7_signer_unavailable_is_hold"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_c09_su_c09a": {
+          "fail": [
+            "test_G_A1_fresh_empty_custody_does_not_override_authentic_peer",
+            "test_S5_real_exit_before_replica_and_after_replica_before_ack"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09a": {
+          "fail": [
+            "test_J2d_D2_processo_che_muore_in_quattro_punti",
+            "test_J7a_D7_testimone_che_non_firma_resta_hold",
+            "test_J7c_semantica_testimone_tornato_in_pari_mentre_la_prova_attendeva",
+            "test_J7d_D7_testimone_che_firma_con_la_chiave_sbagliata"
+          ],
+          "error": [],
+          "timeout": false
+        }
+      },
+      "preso_da_asserzione": {
+        "test_c09a": true,
+        "test_c09_su_c09a": true,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": true
+      },
+      "preso": {
+        "test_c09a": true,
+        "test_c09_su_c09a": true,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": true
+      }
+    },
+    {
+      "origine": "primo C09",
+      "difetto": "S6 ignore_last_seen_custody",
+      "suite": {
+        "test_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_c09_su_c09a": {
+          "fail": [
+            "test_G_A2_signed_growing_but_incompatible_prefix",
+            "test_S6_custody_only_rollback"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09_su_c09a": {
+          "fail": [
+            "test_I7_S6_custodia_sostituita_con_storia_di_pari_lunghezza"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        }
+      },
+      "preso_da_asserzione": {
+        "test_c09a": false,
+        "test_c09_su_c09a": true,
+        "test_indipendente_c09_su_c09a": true,
+        "test_indipendente_c09a": false
+      },
+      "preso": {
+        "test_c09a": false,
+        "test_c09_su_c09a": true,
+        "test_indipendente_c09_su_c09a": true,
+        "test_indipendente_c09a": false
+      }
+    },
+    {
+      "origine": "primo C09",
+      "difetto": "S7 repeat_sequence_number",
+      "suite": {
+        "test_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_c09_su_c09a": {
+          "fail": [
+            "test_S7_two_actual_writers"
+          ],
+          "error": [
+            "test_G_A2_signed_growing_but_incompatible_prefix"
+          ],
+          "timeout": false
+        },
+        "test_indipendente_c09_su_c09a": {
+          "fail": [
+            "test_I8_S7_due_scrittori_veri_venti_volte"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09a": {
+          "fail": [
+            "test_J2b_D2_rollback_di_due_passi"
+          ],
+          "error": [],
+          "timeout": false
+        }
+      },
+      "preso_da_asserzione": {
+        "test_c09a": false,
+        "test_c09_su_c09a": true,
+        "test_indipendente_c09_su_c09a": true,
+        "test_indipendente_c09a": true
+      },
+      "preso": {
+        "test_c09a": false,
+        "test_c09_su_c09a": true,
+        "test_indipendente_c09_su_c09a": true,
+        "test_indipendente_c09a": true
+      }
+    },
+    {
+      "origine": "primo C09",
+      "difetto": "S9 remove_custody_gate_on_recovery",
+      "suite": {
+        "test_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_c09_su_c09a": {
+          "fail": [
+            "test_S9_recovery_under_veto_does_not_write"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09_su_c09a": {
+          "fail": [
+            "test_I9_S9_recupero_senza_prove_peer"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09a": {
+          "fail": [
+            "test_J7a_D7_testimone_che_non_firma_resta_hold"
+          ],
+          "error": [],
+          "timeout": false
+        }
+      },
+      "preso_da_asserzione": {
+        "test_c09a": false,
+        "test_c09_su_c09a": true,
+        "test_indipendente_c09_su_c09a": true,
+        "test_indipendente_c09a": true
+      },
+      "preso": {
+        "test_c09a": false,
+        "test_c09_su_c09a": true,
+        "test_indipendente_c09_su_c09a": true,
+        "test_indipendente_c09a": true
+      }
+    },
+    {
+      "origine": "primo C09",
+      "difetto": "G-A1 accept_role_collision",
+      "suite": {
+        "test_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_c09_su_c09a": {
+          "fail": [
+            "test_G_A1_role_collision_and_invalid_evidence_distinct"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        }
+      },
+      "preso_da_asserzione": {
+        "test_c09a": false,
+        "test_c09_su_c09a": true,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": false
+      },
+      "preso": {
+        "test_c09a": false,
+        "test_c09_su_c09a": true,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": false
+      }
+    },
+    {
+      "origine": "primo C09",
+      "difetto": "G-A2 forget_prefix_identity",
+      "suite": {
+        "test_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_c09_su_c09a": {
+          "fail": [
+            "test_G_A2_signed_growing_but_incompatible_prefix"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09_su_c09a": {
+          "fail": [
+            "test_I7_S6_custodia_sostituita_con_storia_di_pari_lunghezza"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        }
+      },
+      "preso_da_asserzione": {
+        "test_c09a": false,
+        "test_c09_su_c09a": true,
+        "test_indipendente_c09_su_c09a": true,
+        "test_indipendente_c09a": false
+      },
+      "preso": {
+        "test_c09a": false,
+        "test_c09_su_c09a": true,
+        "test_indipendente_c09_su_c09a": true,
+        "test_indipendente_c09a": false
+      }
+    },
+    {
+      "origine": "mio, primo controllo",
+      "difetto": "S3 head_non_confrontata",
+      "suite": {
+        "test_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09_su_c09a": {
+          "fail": [
+            "test_I5_S3_voci_manomesse_sotto_firma_valida"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        }
+      },
+      "preso_da_asserzione": {
+        "test_c09a": false,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": true,
+        "test_indipendente_c09a": false
+      },
+      "preso": {
+        "test_c09a": false,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": true,
+        "test_indipendente_c09a": false
+      }
+    },
+    {
+      "origine": "mio, primo controllo",
+      "difetto": "S9 recupero_senza_peer_scavalca_C09",
+      "suite": {
+        "test_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09_su_c09a": {
+          "fail": [
+            "test_I9_S9_recupero_senza_prove_peer"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09a": {
+          "fail": [
+            "test_J7a_D7_testimone_che_non_firma_resta_hold"
+          ],
+          "error": [],
+          "timeout": false
+        }
+      },
+      "preso_da_asserzione": {
+        "test_c09a": false,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": true,
+        "test_indipendente_c09a": true
+      },
+      "preso": {
+        "test_c09a": false,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": true,
+        "test_indipendente_c09a": true
+      }
+    },
+    {
+      "origine": "mio, primo controllo",
+      "difetto": "S4 identita_non_canonica",
+      "suite": {
+        "test_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09_su_c09a": {
+          "fail": [
+            "test_I3_S4_stessa_prova_riserializzata_e_da_due_guard"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09a": {
+          "fail": [
+            "test_J6_D6_conflitto_alla_stessa_altezza_senza_dichiarazione"
+          ],
+          "error": [],
+          "timeout": false
+        }
+      },
+      "preso_da_asserzione": {
+        "test_c09a": false,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": true,
+        "test_indipendente_c09a": true
+      },
+      "preso": {
+        "test_c09a": false,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": true,
+        "test_indipendente_c09a": true
+      }
+    },
+    {
+      "origine": "nuovo, meccanismo (a)",
+      "difetto": "D1/D8 deposito_senza_verifica",
+      "suite": {
+        "test_c09a": {
+          "fail": [
+            "test_D3_expired_and_consumed_nonce",
+            "test_D8_invalid_declaration_not_committed"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09_su_c09a": {
+          "fail": [
+            "test_I2_S4_coppia_coerente_di_ancore_oneste"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09a": {
+          "fail": [
+            "test_J1_D1_coppie_coerenti_senza_o_con_dichiarazione_non_indietro",
+            "test_J2e_semantica_rollback_transitorio_vale_finche_la_sfida_e_aperta",
+            "test_J3a_D3_sfida_scaduta_o_non_ancora_valida",
+            "test_J3b_D3_sfida_gia_usata",
+            "test_J3c_D3_sfida_legata_a_un_altro_peer",
+            "test_J3d_D3_sfida_emessa_da_un_altro_file_di_custodia",
+            "test_J4a_D4_sfida_firmata_da_unaltra_chiave",
+            "test_J4b_D4_altra_custodia_o_altro_legame",
+            "test_J4c_D4_dichiarazione_firmata_da_unaltra_chiave",
+            "test_J5_D5_dichiarazione_firmata_prima_che_il_peer_fosse_presentato",
+            "test_J7d_D7_testimone_che_firma_con_la_chiave_sbagliata",
+            "test_J8_D8_dichiarazione_tolta_alterata_o_sostituita"
+          ],
+          "error": [],
+          "timeout": false
+        }
+      },
+      "preso_da_asserzione": {
+        "test_c09a": true,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": true,
+        "test_indipendente_c09a": true
+      },
+      "preso": {
+        "test_c09a": true,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": true,
+        "test_indipendente_c09a": true
+      }
+    },
+    {
+      "origine": "nuovo, meccanismo (a)",
+      "difetto": "D1/D8 rilettura_senza_verifica",
+      "suite": {
+        "test_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09a": {
+          "fail": [
+            "test_J1b_D1_coppia_coerente_scritta_nel_file_non_diventa_prova",
+            "test_J4a_D4_sfida_firmata_da_unaltra_chiave",
+            "test_J8_D8_dichiarazione_tolta_alterata_o_sostituita"
+          ],
+          "error": [
+            "test_J1b_D1_coppia_coerente_scritta_nel_file_non_diventa_prova",
+            "test_J4a_D4_sfida_firmata_da_unaltra_chiave",
+            "test_J8_D8_dichiarazione_tolta_alterata_o_sostituita"
+          ],
+          "timeout": false
+        }
+      },
+      "preso_da_asserzione": {
+        "test_c09a": false,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": true
+      },
+      "preso": {
+        "test_c09a": false,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": true
+      }
+    },
+    {
+      "origine": "nuovo, meccanismo (a)",
+      "difetto": "D1 ultima_non_confrontata",
+      "suite": {
+        "test_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09a": {
+          "fail": [
+            "test_J1_D1_coppie_coerenti_senza_o_con_dichiarazione_non_indietro",
+            "test_J1b_D1_coppia_coerente_scritta_nel_file_non_diventa_prova"
+          ],
+          "error": [],
+          "timeout": false
+        }
+      },
+      "preso_da_asserzione": {
+        "test_c09a": false,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": true
+      },
+      "preso": {
+        "test_c09a": false,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": true
+      }
+    },
+    {
+      "origine": "nuovo, meccanismo (a)",
+      "difetto": "D2 testimone_dichiara_il_peer_come_ultima",
+      "suite": {
+        "test_c09a": {
+          "fail": [
+            "test_D2_authorized_backup_recovery_distinguishes_fresh_head",
+            "test_D3_expired_and_consumed_nonce",
+            "test_D7_signer_unavailable_is_hold"
+          ],
+          "error": [
+            "test_D8_invalid_declaration_not_committed"
+          ],
+          "timeout": false
+        },
+        "test_c09_su_c09a": {
+          "fail": [
+            "test_G_A1_fresh_empty_custody_does_not_override_authentic_peer",
+            "test_S2_witness_and_local_guard_restore_before_alarm",
+            "test_S5_real_exit_before_replica_and_after_replica_before_ack",
+            "test_S7_two_actual_writers",
+            "test_S8_joint_restore_limit_is_observable",
+            "test_S9_recovery_under_veto_does_not_write"
+          ],
+          "error": [
+            "test_G_A2_signed_growing_but_incompatible_prefix",
+            "test_S4_invalid_foreign_coherent_and_exact_repeat",
+            "test_S6_custody_only_rollback"
+          ],
+          "timeout": false
+        },
+        "test_indipendente_c09_su_c09a": {
+          "fail": [
+            "test_I10_GA1_peer_autentico_con_custodia_irraggiungibile",
+            "test_I1_S1_allarme_vero_nel_testimone_poi_cancellato",
+            "test_I8_S7_due_scrittori_veri_venti_volte"
+          ],
+          "error": [
+            "test_I3_S4_stessa_prova_riserializzata_e_da_due_guard",
+            "test_I5_S3_voci_manomesse_sotto_firma_valida",
+            "test_I7_S6_custodia_sostituita_con_storia_di_pari_lunghezza"
+          ],
+          "timeout": false
+        },
+        "test_indipendente_c09a": {
+          "fail": [
+            "test_J10_S7_due_processi_veri_sulla_stessa_prova",
+            "test_J1_D1_coppie_coerenti_senza_o_con_dichiarazione_non_indietro",
+            "test_J2a_D2_rollback_di_un_passo",
+            "test_J2b_D2_rollback_di_due_passi",
+            "test_J2c_D2_rollback_a_meta_strada",
+            "test_J2d_D2_processo_che_muore_in_quattro_punti",
+            "test_J2e_semantica_rollback_transitorio_vale_finche_la_sfida_e_aperta",
+            "test_J3a_D3_sfida_scaduta_o_non_ancora_valida",
+            "test_J3d_D3_sfida_emessa_da_un_altro_file_di_custodia",
+            "test_J7a_D7_testimone_che_non_firma_resta_hold",
+            "test_J7b_D7_file_del_testimone_illeggibile_o_sparito",
+            "test_J9_semantica_rilettura_dopo_la_scadenza_resta_prova"
+          ],
+          "error": [
+            "test_J3a_D3_sfida_scaduta_o_non_ancora_valida",
+            "test_J3b_D3_sfida_gia_usata",
+            "test_J8_D8_dichiarazione_tolta_alterata_o_sostituita"
+          ],
+          "timeout": false
+        }
+      },
+      "preso_da_asserzione": {
+        "test_c09a": true,
+        "test_c09_su_c09a": true,
+        "test_indipendente_c09_su_c09a": true,
+        "test_indipendente_c09a": true
+      },
+      "preso": {
+        "test_c09a": true,
+        "test_c09_su_c09a": true,
+        "test_indipendente_c09_su_c09a": true,
+        "test_indipendente_c09a": true
+      }
+    },
+    {
+      "origine": "nuovo, meccanismo (a)",
+      "difetto": "D3/D5 sfida_non_legata_al_peer",
+      "suite": {
+        "test_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09a": {
+          "fail": [
+            "test_J3c_D3_sfida_legata_a_un_altro_peer",
+            "test_J5_D5_dichiarazione_firmata_prima_che_il_peer_fosse_presentato"
+          ],
+          "error": [],
+          "timeout": false
+        }
+      },
+      "preso_da_asserzione": {
+        "test_c09a": false,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": true
+      },
+      "preso": {
+        "test_c09a": false,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": true
+      }
+    },
+    {
+      "origine": "nuovo, meccanismo (a)",
+      "difetto": "D3 nonce_non_consumato",
+      "suite": {
+        "test_c09a": {
+          "fail": [
+            "test_D3_expired_and_consumed_nonce"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09a": {
+          "fail": [
+            "test_J3b_D3_sfida_gia_usata",
+            "test_J3d_D3_sfida_emessa_da_un_altro_file_di_custodia"
+          ],
+          "error": [],
+          "timeout": false
+        }
+      },
+      "preso_da_asserzione": {
+        "test_c09a": true,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": true
+      },
+      "preso": {
+        "test_c09a": true,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": true
+      }
+    },
+    {
+      "origine": "nuovo, meccanismo (a)",
+      "difetto": "D3 scadenza_ignorata_dalla_custodia",
+      "suite": {
+        "test_c09a": {
+          "fail": [
+            "test_D3_expired_and_consumed_nonce"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09a": {
+          "fail": [
+            "test_J2e_semantica_rollback_transitorio_vale_finche_la_sfida_e_aperta",
+            "test_J3a_D3_sfida_scaduta_o_non_ancora_valida"
+          ],
+          "error": [],
+          "timeout": false
+        }
+      },
+      "preso_da_asserzione": {
+        "test_c09a": true,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": true
+      },
+      "preso": {
+        "test_c09a": true,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": true
+      }
+    },
+    {
+      "origine": "nuovo, meccanismo (a)",
+      "difetto": "D3 scadenza_ignorata_dal_testimone",
+      "suite": {
+        "test_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09a": {
+          "fail": [
+            "test_J3a_D3_sfida_scaduta_o_non_ancora_valida"
+          ],
+          "error": [],
+          "timeout": false
+        }
+      },
+      "preso_da_asserzione": {
+        "test_c09a": false,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": true
+      },
+      "preso": {
+        "test_c09a": false,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": true
+      }
+    },
+    {
+      "origine": "nuovo, meccanismo (a)",
+      "difetto": "D4 legame_della_sfida_ignorato",
+      "suite": {
+        "test_c09a": {
+          "fail": [
+            "test_D4_wrong_key_and_binding_rejected"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09a": {
+          "fail": [
+            "test_J4b_D4_altra_custodia_o_altro_legame"
+          ],
+          "error": [],
+          "timeout": false
+        }
+      },
+      "preso_da_asserzione": {
+        "test_c09a": true,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": true
+      },
+      "preso": {
+        "test_c09a": true,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": true
+      }
+    },
+    {
+      "origine": "nuovo, meccanismo (a)",
+      "difetto": "D4 firma_della_sfida_non_verificata",
+      "suite": {
+        "test_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09a": {
+          "fail": [
+            "test_J4a_D4_sfida_firmata_da_unaltra_chiave"
+          ],
+          "error": [],
+          "timeout": false
+        }
+      },
+      "preso_da_asserzione": {
+        "test_c09a": false,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": true
+      },
+      "preso": {
+        "test_c09a": false,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": true
+      }
+    },
+    {
+      "origine": "nuovo, meccanismo (a)",
+      "difetto": "D4 testimone_firma_qualsiasi_sfida",
+      "suite": {
+        "test_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09a": {
+          "fail": [
+            "test_J3c_D3_sfida_legata_a_un_altro_peer",
+            "test_J4a_D4_sfida_firmata_da_unaltra_chiave",
+            "test_J4b_D4_altra_custodia_o_altro_legame"
+          ],
+          "error": [],
+          "timeout": false
+        }
+      },
+      "preso_da_asserzione": {
+        "test_c09a": false,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": true
+      },
+      "preso": {
+        "test_c09a": false,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": true
+      }
+    },
+    {
+      "origine": "nuovo, meccanismo (a)",
+      "difetto": "D4/D8 firma_della_dichiarazione_non_verificata",
+      "suite": {
+        "test_c09a": {
+          "fail": [
+            "test_D4_wrong_key_and_binding_rejected",
+            "test_D8_invalid_declaration_not_committed"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09a": {
+          "fail": [
+            "test_J4c_D4_dichiarazione_firmata_da_unaltra_chiave",
+            "test_J7d_D7_testimone_che_firma_con_la_chiave_sbagliata",
+            "test_J8_D8_dichiarazione_tolta_alterata_o_sostituita"
+          ],
+          "error": [],
+          "timeout": false
+        }
+      },
+      "preso_da_asserzione": {
+        "test_c09a": true,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": true
+      },
+      "preso": {
+        "test_c09a": true,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": true
+      }
+    },
+    {
+      "origine": "nuovo, meccanismo (a)",
+      "difetto": "D5 dichiarazione_non_legata_alla_sfida",
+      "suite": {
+        "test_c09a": {
+          "fail": [
+            "test_D5_challenge_precedes_declaration"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09a": {
+          "fail": [
+            "test_J5_D5_dichiarazione_firmata_prima_che_il_peer_fosse_presentato",
+            "test_J8_D8_dichiarazione_tolta_alterata_o_sostituita"
+          ],
+          "error": [],
+          "timeout": false
+        }
+      },
+      "preso_da_asserzione": {
+        "test_c09a": true,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": true
+      },
+      "preso": {
+        "test_c09a": true,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": true
+      }
+    },
+    {
+      "origine": "nuovo, meccanismo (a)",
+      "difetto": "D6 conflitto_chiede_dichiarazione",
+      "suite": {
+        "test_c09a": {
+          "fail": [
+            "test_D6_same_height_conflict_needs_no_declaration"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_c09_su_c09a": {
+          "fail": [
+            "test_S1_local_record_removed_remote_evidence_remains"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09_su_c09a": {
+          "fail": [],
+          "error": [
+            "test_I9_S9_recupero_senza_prove_peer"
+          ],
+          "timeout": false
+        },
+        "test_indipendente_c09a": {
+          "fail": [
+            "test_J6_D6_conflitto_alla_stessa_altezza_senza_dichiarazione"
+          ],
+          "error": [],
+          "timeout": false
+        }
+      },
+      "preso_da_asserzione": {
+        "test_c09a": true,
+        "test_c09_su_c09a": true,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": true
+      },
+      "preso": {
+        "test_c09a": true,
+        "test_c09_su_c09a": true,
+        "test_indipendente_c09_su_c09a": true,
+        "test_indipendente_c09a": true
+      }
+    },
+    {
+      "origine": "nuovo, meccanismo (a)",
+      "difetto": "D7 attesa_abbandonata_se_il_testimone_non_firma",
+      "suite": {
+        "test_c09a": {
+          "fail": [
+            "test_D7_signer_unavailable_is_hold"
+          ],
+          "error": [],
+          "timeout": false
+        },
+        "test_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09_su_c09a": {
+          "fail": [],
+          "error": [],
+          "timeout": false
+        },
+        "test_indipendente_c09a": {
+          "fail": [
+            "test_J7a_D7_testimone_che_non_firma_resta_hold",
+            "test_J7b_D7_file_del_testimone_illeggibile_o_sparito",
+            "test_J7c_semantica_testimone_tornato_in_pari_mentre_la_prova_attendeva"
+          ],
+          "error": [],
+          "timeout": false
+        }
+      },
+      "preso_da_asserzione": {
+        "test_c09a": true,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": true
+      },
+      "preso": {
+        "test_c09a": true,
+        "test_c09_su_c09a": false,
+        "test_indipendente_c09_su_c09a": false,
+        "test_indipendente_c09a": true
+      }
+    }
+  ]
+}

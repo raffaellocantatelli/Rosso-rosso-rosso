@@ -1,0 +1,130 @@
+[
+  {
+    "difetto": "S1/S2 ignore_authentic_custody_evidence",
+    "test_c09": [
+      "test_G_A1_fresh_empty_custody_does_not_override_authentic_peer",
+      "test_G_A2_signed_growing_but_incompatible_prefix",
+      "test_S1_local_record_removed_remote_evidence_remains",
+      "test_S2_witness_and_local_guard_restore_before_alarm",
+      "test_S5_real_exit_before_replica_and_after_replica_before_ack",
+      "test_S6_custody_only_rollback",
+      "test_S7_two_actual_writers",
+      "test_S8_joint_restore_limit_is_observable",
+      "test_S9_recovery_under_veto_does_not_write"
+    ],
+    "indipendenti": [
+      "test_I10_GA1_peer_autentico_con_custodia_irraggiungibile",
+      "test_I1_S1_allarme_vero_nel_testimone_poi_cancellato",
+      "test_I3_S4_stessa_prova_riserializzata_e_da_due_guard",
+      "test_I7_S6_custodia_sostituita_con_storia_di_pari_lunghezza",
+      "test_I9_S9_recupero_senza_prove_peer"
+    ]
+  },
+  {
+    "difetto": "S3 mislabeled_unverifiable",
+    "test_c09": [
+      "test_G_A2_signed_growing_but_incompatible_prefix",
+      "test_S3_unavailable_malformed_wrong_key_wrong_identity_and_replay_hold",
+      "test_S6_custody_only_rollback"
+    ],
+    "indipendenti": [
+      "test_I10_GA1_peer_autentico_con_custodia_irraggiungibile",
+      "test_I5_S3_voci_manomesse_sotto_firma_valida",
+      "test_I6_S3_file_di_custodia_sparito_o_corrotto",
+      "test_I7_S6_custodia_sostituita_con_storia_di_pari_lunghezza",
+      "test_I9_S9_recupero_senza_prove_peer"
+    ]
+  },
+  {
+    "difetto": "S4 accept_unchecked_evidence",
+    "test_c09": [
+      "test_S4_invalid_foreign_coherent_and_exact_repeat"
+    ],
+    "indipendenti": [
+      "test_I4_S4_prova_firmata_da_un_altro_testimone"
+    ]
+  },
+  {
+    "difetto": "S4/S5 remove_deposit_idempotence",
+    "test_c09": [
+      "test_S4_invalid_foreign_coherent_and_exact_repeat"
+    ],
+    "indipendenti": [
+      "test_I3_S4_stessa_prova_riserializzata_e_da_due_guard"
+    ]
+  },
+  {
+    "difetto": "S5/G-A1 ignore_pending_replica",
+    "test_c09": [
+      "test_G_A1_fresh_empty_custody_does_not_override_authentic_peer",
+      "test_S5_real_exit_before_replica_and_after_replica_before_ack"
+    ],
+    "indipendenti": []
+  },
+  {
+    "difetto": "S6 ignore_last_seen_custody",
+    "test_c09": [
+      "test_G_A2_signed_growing_but_incompatible_prefix",
+      "test_S6_custody_only_rollback"
+    ],
+    "indipendenti": [
+      "test_I7_S6_custodia_sostituita_con_storia_di_pari_lunghezza"
+    ]
+  },
+  {
+    "difetto": "S7 repeat_sequence_number",
+    "test_c09": [
+      "test_G_A2_signed_growing_but_incompatible_prefix",
+      "test_S7_two_actual_writers"
+    ],
+    "indipendenti": [
+      "test_I8_S7_due_scrittori_veri_venti_volte"
+    ]
+  },
+  {
+    "difetto": "S9 remove_custody_gate_on_recovery",
+    "test_c09": [
+      "test_S9_recovery_under_veto_does_not_write"
+    ],
+    "indipendenti": [
+      "test_I9_S9_recupero_senza_prove_peer"
+    ]
+  },
+  {
+    "difetto": "G-A1 accept_role_collision",
+    "test_c09": [
+      "test_G_A1_role_collision_and_invalid_evidence_distinct"
+    ],
+    "indipendenti": []
+  },
+  {
+    "difetto": "G-A2 forget_prefix_identity",
+    "test_c09": [
+      "test_G_A2_signed_growing_but_incompatible_prefix"
+    ],
+    "indipendenti": [
+      "test_I7_S6_custodia_sostituita_con_storia_di_pari_lunghezza"
+    ]
+  },
+  {
+    "difetto": "S3 head_non_confrontata (nuova)",
+    "test_c09": [],
+    "indipendenti": [
+      "test_I5_S3_voci_manomesse_sotto_firma_valida"
+    ]
+  },
+  {
+    "difetto": "S9 recupero_senza_peer_scavalca_C09 (nuova)",
+    "test_c09": [],
+    "indipendenti": [
+      "test_I9_S9_recupero_senza_prove_peer"
+    ]
+  },
+  {
+    "difetto": "S4 identita_non_canonica (nuova)",
+    "test_c09": [],
+    "indipendenti": [
+      "test_I3_S4_stessa_prova_riserializzata_e_da_due_guard"
+    ]
+  }
+]
