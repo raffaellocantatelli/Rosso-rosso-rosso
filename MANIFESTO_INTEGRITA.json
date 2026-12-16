@@ -241,6 +241,10 @@
       "byte": 11964,
       "sha256": "47ff8abe11c7817de3279ed599cd818ec75468523e93e10a270574a7b80a0340"
     },
+    "memoria/PROTOCOLLO_ADATTIVO_R3.json": {
+      "byte": 3711,
+      "sha256": "d5e4e54f8548e051366a970216106f53baa426e387563d93e6a03571001611c0"
+    },
     "memoria/R3-019_LONGITUDINAL_CAPABILITY_BENCHMARK.md": {
       "byte": 1298,
       "sha256": "45874ee320a5333cc66b175fd96518c0a3c12de5518b1a8f6c0bdf32ee9635ec"
@@ -1142,8 +1146,8 @@
       "sha256": "a965aa4505f29809254954bab07ea119131e76af52da4cd88127cbf5d2c6c491"
     },
     "memoria/REGISTRO_NODI.jsonl": {
-      "byte": 24276,
-      "sha256": "5bc3f78c6caa6f5c05b0a1f9431efddc51b71f2aea499d406387a37a037dc167"
+      "byte": 25377,
+      "sha256": "cdb3efab8715becdf8499e58b72f5cbc9ad7aec658d38f4a2d85ad9e831a93e9"
     },
     "memoria/SAR_CONSERVARE_TRASMETTERE_2026-08-23.md": {
       "byte": 9861,
@@ -1313,6 +1317,10 @@
       "byte": 3312,
       "sha256": "070967aa6021eec016ea68d963615901f74dd78c210a5c39beb47f4e19ad04e2"
     },
+    "pesi_progetto.py": {
+      "byte": 7677,
+      "sha256": "1f5b9dfe20d39a83377b354865e844179d26dd02f692a7961970411adaac90b0"
+    },
     "protocollo-rosso-bot/.env.example": {
       "byte": 453,
       "sha256": "d8643dfb21398c3c8723d6900c16ec628e4255092406d79aec3fc1162e5928ad"
@@ -1474,8 +1482,8 @@
       "sha256": "7d5c18c23563108a2543fb0fed495da5d50ee004773e15b67873a93320204d1f"
     },
     "requirements.txt": {
-      "byte": 342,
-      "sha256": "ad8f564deb83cc338979fa68578cf1c237873772a52c28f9130ee45619addc10"
+      "byte": 352,
+      "sha256": "a7fbdadcca3f10a38aa2cbc5340e69eda25eddf515ceaf242ae050899f4fa108"
     },
     "rlaif_module.py": {
       "byte": 11548,
@@ -1745,6 +1753,10 @@
       "byte": 77392,
       "sha256": "ae7fbf8681c858d43ccd1c01f386daef39f72e7aa2a4c187f045f6e18a06ac16"
     },
+    "tests/test_pesi_progetto.py": {
+      "byte": 4735,
+      "sha256": "49f5e0955ccdc64ec5beeb5d0f321a5150d90d4dfbc370e55e473317654aed89"
+    },
     "tests/test_rassegna.py": {
       "byte": 4522,
       "sha256": "5501e0decb1436475d8d74d4448db53dbfa0d8c4d2fb6b437054a2dfe0b23ec2"
@@ -1761,6 +1773,10 @@
       "byte": 18602,
       "sha256": "7c0b6b8ceb8e8c6d1fc23dfad0bc91d8ee4fb373e953265c7dcc7677891ce409"
     },
+    "tests/test_workflows_validi.py": {
+      "byte": 890,
+      "sha256": "72788c40651b734634fe07b6ef307cae64147dfa053dce12389c2d3c011d7934"
+    },
     "trasmissione_ciclica.py": {
       "byte": 11893,
       "sha256": "15d394dd66455e0dc4753c4127a2ff32396be7e9ba78a7bb7db9af041332cc88"
@@ -1774,6 +1790,6 @@
       "sha256": "07a05650e7889ed8fc818361d1014b6817b1fd4617ec77b65751d08e1acfeacb"
     }
   },
-  "generato": "2026-12-08T18:36:24.491431+00:00",
+  "generato": "2026-12-16T12:56:57.268841+00:00",
   "origine": "Claudio Terzi [CT-LGAI-001]"
 }

@@ -16,3 +16,4 @@ python-telegram-bot>=21,<23
 
 # Sviluppo
 pytest>=8
+pyyaml>=6
