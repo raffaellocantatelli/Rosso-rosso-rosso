@@ -1,0 +1,18 @@
+RECUPERATO: L'ultima rilevazione risale al 2026-12-24T14:38:25Z.
+RECUPERATO: Sono state effettuate 151 rilevazioni totali.
+RECUPERATO: 112 rilevazioni non hanno un provider reale associato. Questo indica un potenziale problema di affidabilità o completezza dei dati.
+RECUPERATO: Attualmente è disponibile un solo provider: "ollama". L'assenza di provider alternativi può costituire un rischio.
+INFERITO: L'alto numero di rilevazioni senza provider reale (112 su 151) suggerisce un possibile bias nei dati o un problema sistemico nella registrazione dei provider.
+RECUPERATO: L'ipotesi H2 è stata falsificata, con 4 verifiche effettuate.
+RECUPERATO: Le ipotesi H3, H4, H5, H6, H8, H9, H10 e H11 sono "RETTE", con un numero variabile di verifiche (da 1 a 4).
+RECUPERATO: L'ipotesi H7 è "APERTA" e non ha subito verifiche. Richiede attenzione.
+RECUPERATO: L'ipotesi H1 è "NON_VERIFICABILE" e non ha subito verifiche.
+RECUPERATO: Le verifiche recenti mostrano esiti "regge" per le ipotesi H6, H8, H9, H10, H11 e H5, e "verifica_fallita" per l'ipotesi H7.
+RECUPERATO: Sono state depositate 4 osservazioni.
+RECUPERATO: Sono stati registrati 0 contatti.
+RECUPERATO: Sono presenti 143 totali "daily".
+RECUPERATO: L'ultimo file "daily" è "daily_2026-12-25.txt".
+
+Domani, verificare lo stato dell'ipotesi H7.
+
+[pensato da: ollama:gemma3:12b | profilo: locale]
